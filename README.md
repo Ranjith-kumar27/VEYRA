@@ -1,6 +1,6 @@
 # VEYRA — Your Money. Your Future.
 
-> **Interactive UI Screens Viewer (No Mac or iPhone Needed):**  
+> **Interactive UI Screens Viewer:**  
 > 👉 **[Open VEYRA Live Screens Viewer](https://ranjith-kumar27.github.io/VEYRA/)**  
 > *(Inspect all 11 Storyboard screens, click through tabs & flows, and toggle iOS Light / Dark mode anytime — [direct source](docs/index.html))*
 
