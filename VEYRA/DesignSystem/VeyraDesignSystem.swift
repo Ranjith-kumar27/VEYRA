@@ -124,6 +124,14 @@ public enum VeyraUIStyle {
         button.clipsToBounds = true
     }
 
+    public static func styleBrandIcon(_ imageView: UIImageView, cornerRadius: CGFloat = 14) {
+        imageView.contentMode = .scaleAspectFit
+        imageView.layer.cornerRadius = cornerRadius
+        imageView.layer.borderWidth = 1
+        imageView.layer.borderColor = UIColor.adaptive(light: "#CBD5E1", dark: "#334776").cgColor
+        imageView.clipsToBounds = true
+    }
+
     public static func styleTextField(_ field: UITextField) {
         field.backgroundColor = VeyraColors.surfaceSubtle
         field.textColor = VeyraColors.textPrimary

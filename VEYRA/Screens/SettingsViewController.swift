@@ -25,9 +25,7 @@ public final class SettingsViewController: UIViewController, UITableViewDataSour
         let header = UIView(frame: CGRect(x: 0, y: 0, width: 320, height: 76))
         let logo = UIImageView(image: UIImage(named: "BrandLogo"))
         logo.frame = CGRect(x: 20, y: 14, width: 48, height: 48)
-        logo.contentMode = .scaleAspectFit
-        logo.layer.cornerRadius = 12
-        logo.clipsToBounds = true
+        VeyraUIStyle.styleBrandIcon(logo, cornerRadius: 12)
 
         let title = UILabel(frame: CGRect(x: 80, y: 16, width: 220, height: 22))
         title.text = "VEYRA"

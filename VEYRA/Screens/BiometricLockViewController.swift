@@ -17,8 +17,7 @@ public final class BiometricLockViewController: UIViewController {
     public override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = VeyraColors.brandMidnight
-        logoImageView.layer.cornerRadius = 20
-        logoImageView.clipsToBounds = true
+        VeyraUIStyle.styleBrandIcon(logoImageView, cornerRadius: 20)
         VeyraUIStyle.stylePrimaryButton(unlockButton)
         statusLabel.text = "Authenticate with Face ID or passcode to unlock your ledger."
         attemptUnlock()

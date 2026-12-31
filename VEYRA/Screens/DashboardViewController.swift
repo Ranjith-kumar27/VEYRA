@@ -30,8 +30,7 @@ public final class DashboardViewController: UIViewController, UITableViewDataSou
     public override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = VeyraColors.backgroundPrimary
-        logoImageView.layer.cornerRadius = 9
-        logoImageView.clipsToBounds = true
+        VeyraUIStyle.styleBrandIcon(logoImageView, cornerRadius: 9)
         VeyraUIStyle.styleCard(heroCardView, isHero: true)
         VeyraUIStyle.styleCard(chartContainerView)
         VeyraUIStyle.styleCard(insightCardView)

@@ -21,8 +21,7 @@ public final class AuthViewController: UIViewController {
     public override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = VeyraColors.backgroundPrimary
-        logoImageView.layer.cornerRadius = 12
-        logoImageView.clipsToBounds = true
+        VeyraUIStyle.styleBrandIcon(logoImageView, cornerRadius: 14)
         VeyraUIStyle.styleTextField(fullNameField)
         VeyraUIStyle.styleTextField(emailField)
         VeyraUIStyle.styleTextField(passwordField)

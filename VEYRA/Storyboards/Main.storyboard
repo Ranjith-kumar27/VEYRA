@@ -27,26 +27,26 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-CARD">
                                 <rect key="frame" x="20" y="135" width="353" height="360"/>
                                 <subviews>
-                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-CARD-STK">
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-CARD-STK">
                                         <rect key="frame" x="20" y="24" width="313" height="312"/>
                                         <subviews>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="BrandLogo" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-LOGO">
-                                                <rect key="frame" x="0.0" y="0.0" width="64" height="64"/>
+                                                <rect key="frame" x="124.5" y="0.0" width="64" height="64"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="64" id="ONB-LW"/>
                                                     <constraint firstAttribute="height" constant="64" id="ONB-LH"/>
                                                 </constraints>
                                             </imageView>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="VEYRA" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-BADGE">
-                                                <rect key="frame" x="0.0" y="78" width="120" height="18"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="VEYRA" textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-BADGE">
+                                                <rect key="frame" x="96" y="76" width="120" height="18"/>
                                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="13"/>
                                             </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Your Money. Your Future." numberOfLines="0" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-TITLE">
-                                                <rect key="frame" x="0.0" y="110" width="313" height="72"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Your Money. Your Future." textAlignment="center" numberOfLines="0" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-TITLE">
+                                                <rect key="frame" x="0.0" y="106" width="313" height="72"/>
                                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
                                             </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Intelligent personal finance." numberOfLines="0" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-SUB">
-                                                <rect key="frame" x="0.0" y="196" width="313" height="116"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Intelligent personal finance." textAlignment="center" numberOfLines="0" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-SUB">
+                                                <rect key="frame" x="0.0" y="190" width="313" height="116"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                             </label>
                                         </subviews>
@@ -118,19 +118,19 @@
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-STK">
                                 <rect key="frame" x="20" y="90" width="353" height="390"/>
                                 <subviews>
-                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-HDR-ROW">
-                                        <rect key="frame" x="0.0" y="0.0" width="353" height="48"/>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-HDR-ROW">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="96"/>
                                         <subviews>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="BrandLogo" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-LOGO">
-                                                <rect key="frame" x="0.0" y="0.0" width="48" height="48"/>
+                                                <rect key="frame" x="148.5" y="0.0" width="56" height="56"/>
                                                 <constraints>
-                                                    <constraint firstAttribute="width" constant="48" id="AUTH-LW"/>
-                                                    <constraint firstAttribute="height" constant="48" id="AUTH-LH"/>
+                                                    <constraint firstAttribute="width" constant="56" id="AUTH-LW"/>
+                                                    <constraint firstAttribute="height" constant="56" id="AUTH-LH"/>
                                                 </constraints>
                                             </imageView>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="VEYRA" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-HDR">
-                                                <rect key="frame" x="60" y="8" width="293" height="32"/>
-                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="VEYRA" textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-HDR">
+                                                <rect key="frame" x="130" y="64" width="93" height="32"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="26"/>
                                             </label>
                                         </subviews>
                                     </stackView>

@@ -30,8 +30,7 @@ public final class OnboardingViewController: UIViewController {
         view.backgroundColor = VeyraColors.backgroundPrimary
         VeyraUIStyle.styleCard(heroCardView, isHero: true)
         VeyraUIStyle.stylePrimaryButton(continueButton)
-        logoImageView.layer.cornerRadius = 16
-        logoImageView.clipsToBounds = true
+        VeyraUIStyle.styleBrandIcon(logoImageView, cornerRadius: 16)
         pageControl.numberOfPages = slides.count
         renderSlide()
     }
