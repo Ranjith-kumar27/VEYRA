@@ -1,0 +1,1036 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="ONB-VC-01">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!-- Onboarding View Controller -->
+        <scene sceneID="SCN-ONB-01">
+            <objects>
+                <viewController storyboardIdentifier="OnboardingVC" id="ONB-VC-01" customClass="OnboardingViewController" customModule="VEYRA" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="ONB-ROOT">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-SKIP">
+                                <rect key="frame" x="321" y="67" width="52" height="32"/>
+                                <accessibility key="accessibilityConfiguration" identifier="onboarding.skip"/>
+                                <state key="normal" title="Skip"/>
+                                <connections>
+                                    <action selector="didTapSkip:" destination="ONB-VC-01" eventType="touchUpInside" id="ACT-ONB-SKIP"/>
+                                </connections>
+                            </button>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-CARD">
+                                <rect key="frame" x="20" y="135" width="353" height="360"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-CARD-STK">
+                                        <rect key="frame" x="20" y="24" width="313" height="312"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="BrandLogo" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-LOGO">
+                                                <rect key="frame" x="0.0" y="0.0" width="64" height="64"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="64" id="ONB-LW"/>
+                                                    <constraint firstAttribute="height" constant="64" id="ONB-LH"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="VEYRA" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-BADGE">
+                                                <rect key="frame" x="0.0" y="78" width="120" height="18"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="13"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Your Money. Your Future." numberOfLines="0" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-TITLE">
+                                                <rect key="frame" x="0.0" y="110" width="313" height="72"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Intelligent personal finance." numberOfLines="0" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-SUB">
+                                                <rect key="frame" x="0.0" y="196" width="313" height="116"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" red="0.051" green="0.082" blue="0.165" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="360" id="ONB-CH"/>
+                                    <constraint firstItem="ONB-CARD-STK" firstAttribute="top" secondItem="ONB-CARD" secondAttribute="top" constant="24" id="ONB-CT"/>
+                                    <constraint firstItem="ONB-CARD-STK" firstAttribute="leading" secondItem="ONB-CARD" secondAttribute="leading" constant="20" id="ONB-CL"/>
+                                    <constraint firstAttribute="trailing" secondItem="ONB-CARD-STK" secondAttribute="trailing" constant="20" id="ONB-CR"/>
+                                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ONB-CARD-STK" secondAttribute="bottom" constant="20" id="ONB-CB"/>
+                                </constraints>
+                            </view>
+                            <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-PAGE">
+                                <rect key="frame" x="138" y="694" width="117" height="26"/>
+                            </pageControl>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-CONT">
+                                <rect key="frame" x="20" y="742" width="353" height="52"/>
+                                <accessibility key="accessibilityConfiguration" identifier="onboarding.continue"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="52" id="ONB-BH"/>
+                                </constraints>
+                                <state key="normal" title="Continue"/>
+                                <connections>
+                                    <action selector="didTapContinue:" destination="ONB-VC-01" eventType="touchUpInside" id="ACT-ONB-CONT"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="ONB-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="ONB-SAFE" firstAttribute="trailing" secondItem="ONB-SKIP" secondAttribute="trailing" constant="20" id="ONB-SR"/>
+                            <constraint firstItem="ONB-SKIP" firstAttribute="top" secondItem="ONB-SAFE" secondAttribute="top" constant="8" id="ONB-ST"/>
+                            <constraint firstItem="ONB-CARD" firstAttribute="top" secondItem="ONB-SKIP" secondAttribute="bottom" constant="36" id="ONB-CAT"/>
+                            <constraint firstItem="ONB-CARD" firstAttribute="leading" secondItem="ONB-SAFE" secondAttribute="leading" constant="20" id="ONB-CAL"/>
+                            <constraint firstItem="ONB-SAFE" firstAttribute="trailing" secondItem="ONB-CARD" secondAttribute="trailing" constant="20" id="ONB-CAR"/>
+                            <constraint firstItem="ONB-PAGE" firstAttribute="centerX" secondItem="ONB-ROOT" secondAttribute="centerX" id="ONB-PX"/>
+                            <constraint firstItem="ONB-CONT" firstAttribute="top" secondItem="ONB-PAGE" secondAttribute="bottom" constant="22" id="ONB-PT"/>
+                            <constraint firstItem="ONB-CONT" firstAttribute="leading" secondItem="ONB-SAFE" secondAttribute="leading" constant="20" id="ONB-BL"/>
+                            <constraint firstItem="ONB-SAFE" firstAttribute="trailing" secondItem="ONB-CONT" secondAttribute="trailing" constant="20" id="ONB-BR"/>
+                            <constraint firstItem="ONB-SAFE" firstAttribute="bottom" secondItem="ONB-CONT" secondAttribute="bottom" constant="24" id="ONB-BB"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="badgeLabel" destination="ONB-BADGE" id="OUT-ONB-BADGE"/>
+                        <outlet property="continueButton" destination="ONB-CONT" id="OUT-ONB-CONT"/>
+                        <outlet property="heroCardView" destination="ONB-CARD" id="OUT-ONB-CARD"/>
+                        <outlet property="logoImageView" destination="ONB-LOGO" id="OUT-ONB-LOGO"/>
+                        <outlet property="pageControl" destination="ONB-PAGE" id="OUT-ONB-PAGE"/>
+                        <outlet property="skipButton" destination="ONB-SKIP" id="OUT-ONB-SKIP"/>
+                        <outlet property="subtitleLabel" destination="ONB-SUB" id="OUT-ONB-SUB"/>
+                        <outlet property="titleLabel" destination="ONB-TITLE" id="OUT-ONB-TITLE"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ONB-FR-01" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="100" y="100"/>
+        </scene>
+
+        <!-- Auth View Controller -->
+        <scene sceneID="SCN-AUTH-01">
+            <objects>
+                <viewController storyboardIdentifier="AuthVC" id="AUTH-VC-01" customClass="AuthViewController" customModule="VEYRA" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="AUTH-ROOT">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-STK">
+                                <rect key="frame" x="20" y="90" width="353" height="390"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="VEYRA" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-HDR">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="32"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                    </label>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-SEG">
+                                        <rect key="frame" x="0.0" y="46" width="353" height="32"/>
+                                        <accessibility key="accessibilityConfiguration" identifier="auth.mode_picker"/>
+                                        <segments>
+                                            <segment title="Sign In"/>
+                                            <segment title="Create Account"/>
+                                        </segments>
+                                        <connections>
+                                            <action selector="modeChanged:" destination="AUTH-VC-01" eventType="valueChanged" id="ACT-AUTH-MODE"/>
+                                        </connections>
+                                    </segmentedControl>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Full Name" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-NAME">
+                                        <rect key="frame" x="0.0" y="91" width="353" height="48"/>
+                                        <constraints><constraint firstAttribute="height" constant="48" id="AUTH-NH"/></constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Email Address" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-EMAIL">
+                                        <rect key="frame" x="0.0" y="153" width="353" height="48"/>
+                                        <accessibility key="accessibilityConfiguration" identifier="auth.email"/>
+                                        <constraints><constraint firstAttribute="height" constant="48" id="AUTH-EH"/></constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="none" keyboardType="emailAddress"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Password" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-PASS">
+                                        <rect key="frame" x="0.0" y="215" width="353" height="48"/>
+                                        <accessibility key="accessibilityConfiguration" identifier="auth.password"/>
+                                        <constraints><constraint firstAttribute="height" constant="48" id="AUTH-PH"/></constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <textInputTraits key="textInputTraits" secureTextEntry="YES"/>
+                                    </textField>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="right" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-FORGOT">
+                                        <rect key="frame" x="0.0" y="277" width="353" height="30"/>
+                                        <state key="normal" title="Forgot Password?"/>
+                                        <connections>
+                                            <action selector="didTapForgotPassword:" destination="AUTH-VC-01" eventType="touchUpInside" id="ACT-AUTH-FORGOT"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-SUB">
+                                        <rect key="frame" x="0.0" y="321" width="353" height="52"/>
+                                        <accessibility key="accessibilityConfiguration" identifier="auth.submit"/>
+                                        <constraints><constraint firstAttribute="height" constant="52" id="AUTH-SH"/></constraints>
+                                        <state key="normal" title="Sign In"/>
+                                        <connections>
+                                            <action selector="didTapSubmit:" destination="AUTH-VC-01" eventType="touchUpInside" id="ACT-AUTH-SUB"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" numberOfLines="0" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-MSG">
+                                        <rect key="frame" x="0.0" y="387" width="353" height="20"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="AUTH-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="AUTH-STK" firstAttribute="top" secondItem="AUTH-SAFE" secondAttribute="top" constant="30" id="AUTH-ST"/>
+                            <constraint firstItem="AUTH-STK" firstAttribute="leading" secondItem="AUTH-SAFE" secondAttribute="leading" constant="20" id="AUTH-SL"/>
+                            <constraint firstItem="AUTH-SAFE" firstAttribute="trailing" secondItem="AUTH-STK" secondAttribute="trailing" constant="20" id="AUTH-SR"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="emailField" destination="AUTH-EMAIL" id="OUT-AUTH-EMAIL"/>
+                        <outlet property="forgotPasswordButton" destination="AUTH-FORGOT" id="OUT-AUTH-FORGOT"/>
+                        <outlet property="fullNameField" destination="AUTH-NAME" id="OUT-AUTH-NAME"/>
+                        <outlet property="modeSegmentedControl" destination="AUTH-SEG" id="OUT-AUTH-SEG"/>
+                        <outlet property="passwordField" destination="AUTH-PASS" id="OUT-AUTH-PASS"/>
+                        <outlet property="statusLabel" destination="AUTH-MSG" id="OUT-AUTH-MSG"/>
+                        <outlet property="submitButton" destination="AUTH-SUB" id="OUT-AUTH-SUB"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="AUTH-FR-01" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="100"/>
+        </scene>
+
+        <!-- Profile Setup View Controller -->
+        <scene sceneID="SCN-PROF-01">
+            <objects>
+                <viewController storyboardIdentifier="ProfileSetupVC" id="PROF-VC-01" customClass="ProfileSetupViewController" customModule="VEYRA" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="PROF-ROOT">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-STK">
+                                <rect key="frame" x="20" y="84" width="353" height="440"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Personalize VEYRA" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-HDR">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="32"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" placeholder="Display Name" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-NAME">
+                                        <rect key="frame" x="0.0" y="46" width="353" height="48"/>
+                                        <constraints><constraint firstAttribute="height" constant="48" id="PROF-NH"/></constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    </textField>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-CTRY">
+                                        <rect key="frame" x="0.0" y="108" width="353" height="32"/>
+                                        <segments>
+                                            <segment title="INR"/>
+                                            <segment title="USD"/>
+                                            <segment title="GBP"/>
+                                            <segment title="EUR"/>
+                                        </segments>
+                                    </segmentedControl>
+                                    <textField opaque="NO" contentMode="scaleToFill" placeholder="Monthly Income Baseline" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-INC">
+                                        <rect key="frame" x="0.0" y="154" width="353" height="48"/>
+                                        <constraints><constraint firstAttribute="height" constant="48" id="PROF-IH"/></constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <textInputTraits key="textInputTraits" keyboardType="decimalPad"/>
+                                    </textField>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-SLD-ROW">
+                                        <rect key="frame" x="0.0" y="216" width="353" height="20"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Target Savings Rate" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-SLD-T"><fontDescription key="fontDescription" type="system" pointSize="14"/></label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="20%" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-SLD-V"><fontDescription key="fontDescription" type="boldSystem" pointSize="14"/></label>
+                                        </subviews>
+                                    </stackView>
+                                    <slider opaque="NO" contentMode="scaleToFill" value="20" minValue="5" maxValue="60" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-SLD">
+                                        <rect key="frame" x="0.0" y="250" width="353" height="31"/>
+                                        <connections>
+                                            <action selector="savingsSliderChanged:" destination="PROF-VC-01" eventType="valueChanged" id="ACT-PROF-SLD"/>
+                                        </connections>
+                                    </slider>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-AI-ROW">
+                                        <rect key="frame" x="0.0" y="294" width="353" height="32"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Enable AI Insights Consent" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-AI-L"><fontDescription key="fontDescription" type="system" pointSize="15"/></label>
+                                            <switch opaque="NO" contentMode="scaleToFill" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-AI-SW"/>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-SMP-ROW">
+                                        <rect key="frame" x="0.0" y="340" width="353" height="32"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Preload Sample Portfolio" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-SMP-L"><fontDescription key="fontDescription" type="system" pointSize="15"/></label>
+                                            <switch opaque="NO" contentMode="scaleToFill" on="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-SMP-SW"/>
+                                        </subviews>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PROF-SAVE">
+                                        <rect key="frame" x="0.0" y="386" width="353" height="52"/>
+                                        <constraints><constraint firstAttribute="height" constant="52" id="PROF-BH"/></constraints>
+                                        <state key="normal" title="Finish Setup"/>
+                                        <connections>
+                                            <action selector="didTapSave:" destination="PROF-VC-01" eventType="touchUpInside" id="ACT-PROF-SAVE"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="PROF-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="PROF-STK" firstAttribute="top" secondItem="PROF-SAFE" secondAttribute="top" constant="24" id="PROF-ST"/>
+                            <constraint firstItem="PROF-STK" firstAttribute="leading" secondItem="PROF-SAFE" secondAttribute="leading" constant="20" id="PROF-SL"/>
+                            <constraint firstItem="PROF-SAFE" firstAttribute="trailing" secondItem="PROF-STK" secondAttribute="trailing" constant="20" id="PROF-SR"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="aiConsentSwitch" destination="PROF-AI-SW" id="OUT-PROF-AI"/>
+                        <outlet property="countrySegmentedControl" destination="PROF-CTRY" id="OUT-PROF-CTRY"/>
+                        <outlet property="incomeField" destination="PROF-INC" id="OUT-PROF-INC"/>
+                        <outlet property="nameField" destination="PROF-NAME" id="OUT-PROF-NAME"/>
+                        <outlet property="sampleDataSwitch" destination="PROF-SMP-SW" id="OUT-PROF-SMP"/>
+                        <outlet property="saveButton" destination="PROF-SAVE" id="OUT-PROF-SAVE"/>
+                        <outlet property="savingsRateLabel" destination="PROF-SLD-V" id="OUT-PROF-SLDV"/>
+                        <outlet property="savingsSlider" destination="PROF-SLD" id="OUT-PROF-SLD"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="PROF-FR-01" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1700" y="100"/>
+        </scene>
+
+        <!-- Biometric Lock View Controller -->
+        <scene sceneID="SCN-BIO-01">
+            <objects>
+                <viewController storyboardIdentifier="BiometricLockVC" id="BIO-VC-01" customClass="BiometricLockViewController" customModule="VEYRA" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="BIO-ROOT">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="BIO-STK">
+                                <rect key="frame" x="32" y="300" width="329" height="190"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="BrandLogo" translatesAutoresizingMaskIntoConstraints="NO" id="BIO-LOGO">
+                                        <rect key="frame" x="122" y="0.0" width="84" height="84"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="84" id="BIO-LW"/>
+                                            <constraint firstAttribute="height" constant="84" id="BIO-LH"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="VEYRA Locked" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="BIO-HDR">
+                                        <rect key="frame" x="78" y="100" width="173" height="27"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Unlock with Face ID" textAlignment="center" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="BIO-STAT">
+                                        <rect key="frame" x="20" y="143" width="289" height="36"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" white="0.800" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BIO-UNL">
+                                <rect key="frame" x="20" y="694" width="353" height="52"/>
+                                <constraints><constraint firstAttribute="height" constant="52" id="BIO-UH"/></constraints>
+                                <state key="normal" title="Unlock with Face ID"/>
+                                <connections>
+                                    <action selector="didTapUnlock:" destination="BIO-VC-01" eventType="touchUpInside" id="ACT-BIO-UNL"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BIO-OUT">
+                                <rect key="frame" x="20" y="758" width="353" height="34"/>
+                                <state key="normal" title="Sign Out Instead"/>
+                                <connections>
+                                    <action selector="didTapSignOut:" destination="BIO-VC-01" eventType="touchUpInside" id="ACT-BIO-OUT"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="BIO-SAFE"/>
+                        <color key="backgroundColor" red="0.051" green="0.082" blue="0.165" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="BIO-STK" firstAttribute="centerY" secondItem="BIO-ROOT" secondAttribute="centerY" constant="-30" id="BIO-CY"/>
+                            <constraint firstItem="BIO-STK" firstAttribute="leading" secondItem="BIO-SAFE" secondAttribute="leading" constant="32" id="BIO-SL"/>
+                            <constraint firstItem="BIO-SAFE" firstAttribute="trailing" secondItem="BIO-STK" secondAttribute="trailing" constant="32" id="BIO-SR"/>
+                            <constraint firstItem="BIO-UNL" firstAttribute="leading" secondItem="BIO-SAFE" secondAttribute="leading" constant="20" id="BIO-UL"/>
+                            <constraint firstItem="BIO-SAFE" firstAttribute="trailing" secondItem="BIO-UNL" secondAttribute="trailing" constant="20" id="BIO-UR"/>
+                            <constraint firstItem="BIO-OUT" firstAttribute="top" secondItem="BIO-UNL" secondAttribute="bottom" constant="12" id="BIO-OT"/>
+                            <constraint firstItem="BIO-OUT" firstAttribute="leading" secondItem="BIO-SAFE" secondAttribute="leading" constant="20" id="BIO-OL"/>
+                            <constraint firstItem="BIO-SAFE" firstAttribute="trailing" secondItem="BIO-OUT" secondAttribute="trailing" constant="20" id="BIO-OR"/>
+                            <constraint firstItem="BIO-SAFE" firstAttribute="bottom" secondItem="BIO-OUT" secondAttribute="bottom" constant="26" id="BIO-OB"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="logoImageView" destination="BIO-LOGO" id="OUT-BIO-LOGO"/>
+                        <outlet property="signOutButton" destination="BIO-OUT" id="OUT-BIO-OUT"/>
+                        <outlet property="statusLabel" destination="BIO-STAT" id="OUT-BIO-STAT"/>
+                        <outlet property="unlockButton" destination="BIO-UNL" id="OUT-BIO-UNL"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="BIO-FR-01" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2500" y="100"/>
+        </scene>
+
+        <!-- Main Tab Bar Controller -->
+        <scene sceneID="SCN-TAB-01">
+            <objects>
+                <tabBarController storyboardIdentifier="MainTabBarController" id="TAB-VC-01" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" id="TAB-BAR">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="NAV-DASH" kind="relationship" relationship="viewControllers" id="SEG-TAB-0"/>
+                        <segue destination="NAV-TX" kind="relationship" relationship="viewControllers" id="SEG-TAB-1"/>
+                        <segue destination="NAV-PLAN" kind="relationship" relationship="viewControllers" id="SEG-TAB-2"/>
+                        <segue destination="NAV-INS" kind="relationship" relationship="viewControllers" id="SEG-TAB-3"/>
+                        <segue destination="NAV-SET" kind="relationship" relationship="viewControllers" id="SEG-TAB-4"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TAB-FR-01" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="100" y="1000"/>
+        </scene>
+
+        <!-- Dashboard Navigation & ViewController -->
+        <scene sceneID="SCN-NDASH">
+            <objects>
+                <navigationController id="NAV-DASH" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Home" image="house.fill" catalog="system" id="TBI-DASH"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NB-DASH"><rect key="frame" x="0.0" y="59" width="393" height="44"/></navigationBar>
+                    <connections>
+                        <segue destination="DASH-VC-01" kind="relationship" relationship="rootViewController" id="SEG-DASH-ROOT"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NDASH-FR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="100" y="1800"/>
+        </scene>
+
+        <scene sceneID="SCN-DASH">
+            <objects>
+                <viewController storyboardIdentifier="DashboardVC" id="DASH-VC-01" customClass="DashboardViewController" customModule="VEYRA" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="DASH-ROOT">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Welcome back" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-GREET">
+                                <rect key="frame" x="16" y="110" width="361" height="22"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                            </label>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-HERO">
+                                <rect key="frame" x="16" y="140" width="361" height="140"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Available Balance" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-BAL-T">
+                                        <rect key="frame" x="16" y="14" width="200" height="16"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                        <color key="textColor" white="0.8" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="₹0.00" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-BAL">
+                                        <rect key="frame" x="16" y="36" width="329" height="36"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </label>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-MET-STK">
+                                        <rect key="frame" x="16" y="88" width="329" height="36"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="In: ₹0" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-INC"><fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/><color key="textColor" red="0.004" green="0.820" blue="0.459" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Out: ₹0" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-EXP"><fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/><color key="textColor" systemColor="systemRedColor"/></label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Saved: ₹0" textAlignment="right" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-SAV"><fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/><color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" red="0.051" green="0.082" blue="0.165" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="136" id="DH-H"/>
+                                    <constraint firstItem="DASH-BAL-T" firstAttribute="top" secondItem="DASH-HERO" secondAttribute="top" constant="14" id="DH-BT"/>
+                                    <constraint firstItem="DASH-BAL-T" firstAttribute="leading" secondItem="DASH-HERO" secondAttribute="leading" constant="16" id="DH-BL"/>
+                                    <constraint firstItem="DASH-BAL" firstAttribute="top" secondItem="DASH-BAL-T" secondAttribute="bottom" constant="6" id="DH-VT"/>
+                                    <constraint firstItem="DASH-BAL" firstAttribute="leading" secondItem="DASH-HERO" secondAttribute="leading" constant="16" id="DH-VL"/>
+                                    <constraint firstAttribute="trailing" secondItem="DASH-BAL" secondAttribute="trailing" constant="16" id="DH-VR"/>
+                                    <constraint firstItem="DASH-MET-STK" firstAttribute="leading" secondItem="DASH-HERO" secondAttribute="leading" constant="16" id="DH-ML"/>
+                                    <constraint firstAttribute="trailing" secondItem="DASH-MET-STK" secondAttribute="trailing" constant="16" id="DH-MR"/>
+                                    <constraint firstAttribute="bottom" secondItem="DASH-MET-STK" secondAttribute="bottom" constant="12" id="DH-MB"/>
+                                </constraints>
+                            </view>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-QA">
+                                <rect key="frame" x="16" y="286" width="361" height="36"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-QA-ADD">
+                                        <rect key="frame" x="0.0" y="0.0" width="115" height="36"/>
+                                        <state key="normal" title="+ Entry"/>
+                                        <connections><action selector="didTapAddTransaction:" destination="DASH-VC-01" eventType="touchUpInside" id="ACT-DQA-ADD"/></connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-QA-BUD">
+                                        <rect key="frame" x="123" y="0.0" width="115" height="36"/>
+                                        <state key="normal" title="Budgets"/>
+                                        <connections><action selector="didTapBudgetsQuickAction:" destination="DASH-VC-01" eventType="touchUpInside" id="ACT-DQA-BUD"/></connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-QA-ANA">
+                                        <rect key="frame" x="246" y="0.0" width="115" height="36"/>
+                                        <state key="normal" title="Analytics"/>
+                                        <connections><action selector="didTapAnalyticsQuickAction:" destination="DASH-VC-01" eventType="touchUpInside" id="ACT-DQA-ANA"/></connections>
+                                    </button>
+                                </subviews>
+                                <constraints><constraint firstAttribute="height" constant="36" id="DQA-H"/></constraints>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-BUD-ROW">
+                                <rect key="frame" x="16" y="330" width="361" height="18"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Budget Utilization" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-BUD-T"><fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/></label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="0% used" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-BUD-P"><fontDescription key="fontDescription" type="boldSystem" pointSize="13"/></label>
+                                </subviews>
+                            </stackView>
+                            <progressView opaque="NO" contentMode="scaleToFill" progress="0.0" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-PROG">
+                                <rect key="frame" x="16" y="354" width="361" height="6"/>
+                            </progressView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-CHRT-BOX">
+                                <rect key="frame" x="16" y="368" width="361" height="118"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-CHRT" customClass="VeyraBarChartView" customModule="VEYRA" customModuleProvider="target">
+                                        <rect key="frame" x="10" y="8" width="341" height="102"/>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="114" id="DCB-H"/>
+                                    <constraint firstItem="DASH-CHRT" firstAttribute="top" secondItem="DASH-CHRT-BOX" secondAttribute="top" constant="8" id="DC-T"/>
+                                    <constraint firstItem="DASH-CHRT" firstAttribute="leading" secondItem="DASH-CHRT-BOX" secondAttribute="leading" constant="10" id="DC-L"/>
+                                    <constraint firstAttribute="trailing" secondItem="DASH-CHRT" secondAttribute="trailing" constant="10" id="DC-R"/>
+                                    <constraint firstAttribute="bottom" secondItem="DASH-CHRT" secondAttribute="bottom" constant="8" id="DC-B"/>
+                                </constraints>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-INS-BOX">
+                                <rect key="frame" x="16" y="492" width="361" height="58"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="VEYRA AI Insight" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-INS-L">
+                                        <rect key="frame" x="12" y="8" width="337" height="42"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                    </label>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="54" id="DIB-H"/>
+                                    <constraint firstItem="DASH-INS-L" firstAttribute="top" secondItem="DASH-INS-BOX" secondAttribute="top" constant="8" id="DI-T"/>
+                                    <constraint firstItem="DASH-INS-L" firstAttribute="leading" secondItem="DASH-INS-BOX" secondAttribute="leading" constant="12" id="DI-L"/>
+                                    <constraint firstAttribute="trailing" secondItem="DASH-INS-L" secondAttribute="trailing" constant="12" id="DI-R"/>
+                                    <constraint firstAttribute="bottom" secondItem="DASH-INS-L" secondAttribute="bottom" constant="8" id="DI-B"/>
+                                </constraints>
+                            </view>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-TBL">
+                                <rect key="frame" x="0.0" y="556" width="393" height="213"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="DASH-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="DASH-GREET" firstAttribute="top" secondItem="DASH-SAFE" secondAttribute="top" constant="8" id="DG-T"/>
+                            <constraint firstItem="DASH-GREET" firstAttribute="leading" secondItem="DASH-SAFE" secondAttribute="leading" constant="16" id="DG-L"/>
+                            <constraint firstItem="DASH-SAFE" firstAttribute="trailing" secondItem="DASH-GREET" secondAttribute="trailing" constant="16" id="DG-R"/>
+                            <constraint firstItem="DASH-HERO" firstAttribute="top" secondItem="DASH-GREET" secondAttribute="bottom" constant="8" id="DHE-T"/>
+                            <constraint firstItem="DASH-HERO" firstAttribute="leading" secondItem="DASH-SAFE" secondAttribute="leading" constant="16" id="DHE-L"/>
+                            <constraint firstItem="DASH-SAFE" firstAttribute="trailing" secondItem="DASH-HERO" secondAttribute="trailing" constant="16" id="DHE-R"/>
+                            <constraint firstItem="DASH-QA" firstAttribute="top" secondItem="DASH-HERO" secondAttribute="bottom" constant="10" id="DQ-T"/>
+                            <constraint firstItem="DASH-QA" firstAttribute="leading" secondItem="DASH-SAFE" secondAttribute="leading" constant="16" id="DQ-L"/>
+                            <constraint firstItem="DASH-SAFE" firstAttribute="trailing" secondItem="DASH-QA" secondAttribute="trailing" constant="16" id="DQ-R"/>
+                            <constraint firstItem="DASH-BUD-ROW" firstAttribute="top" secondItem="DASH-QA" secondAttribute="bottom" constant="10" id="DBR-T"/>
+                            <constraint firstItem="DASH-BUD-ROW" firstAttribute="leading" secondItem="DASH-SAFE" secondAttribute="leading" constant="16" id="DBR-L"/>
+                            <constraint firstItem="DASH-SAFE" firstAttribute="trailing" secondItem="DASH-BUD-ROW" secondAttribute="trailing" constant="16" id="DBR-R"/>
+                            <constraint firstItem="DASH-PROG" firstAttribute="top" secondItem="DASH-BUD-ROW" secondAttribute="bottom" constant="6" id="DP-T"/>
+                            <constraint firstItem="DASH-PROG" firstAttribute="leading" secondItem="DASH-SAFE" secondAttribute="leading" constant="16" id="DP-L"/>
+                            <constraint firstItem="DASH-SAFE" firstAttribute="trailing" secondItem="DASH-PROG" secondAttribute="trailing" constant="16" id="DP-R"/>
+                            <constraint firstItem="DASH-CHRT-BOX" firstAttribute="top" secondItem="DASH-PROG" secondAttribute="bottom" constant="10" id="DCB-T"/>
+                            <constraint firstItem="DASH-CHRT-BOX" firstAttribute="leading" secondItem="DASH-SAFE" secondAttribute="leading" constant="16" id="DCB-L"/>
+                            <constraint firstItem="DASH-SAFE" firstAttribute="trailing" secondItem="DASH-CHRT-BOX" secondAttribute="trailing" constant="16" id="DCB-R"/>
+                            <constraint firstItem="DASH-INS-BOX" firstAttribute="top" secondItem="DASH-CHRT-BOX" secondAttribute="bottom" constant="10" id="DIB-T"/>
+                            <constraint firstItem="DASH-INS-BOX" firstAttribute="leading" secondItem="DASH-SAFE" secondAttribute="leading" constant="16" id="DIB-L"/>
+                            <constraint firstItem="DASH-SAFE" firstAttribute="trailing" secondItem="DASH-INS-BOX" secondAttribute="trailing" constant="16" id="DIB-R"/>
+                            <constraint firstItem="DASH-TBL" firstAttribute="top" secondItem="DASH-INS-BOX" secondAttribute="bottom" constant="8" id="DT-T"/>
+                            <constraint firstItem="DASH-TBL" firstAttribute="leading" secondItem="DASH-SAFE" secondAttribute="leading" id="DT-L"/>
+                            <constraint firstItem="DASH-SAFE" firstAttribute="trailing" secondItem="DASH-TBL" secondAttribute="trailing" id="DT-R"/>
+                            <constraint firstItem="DASH-SAFE" firstAttribute="bottom" secondItem="DASH-TBL" secondAttribute="bottom" id="DT-B"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="VEYRA" id="NI-DASH">
+                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="BBI-DASH-ADD">
+                            <connections>
+                                <action selector="didTapAddTransaction:" destination="DASH-VC-01" id="ACT-DASH-ADD"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="balanceLabel" destination="DASH-BAL" id="OUT-D-BAL"/>
+                        <outlet property="budgetPercentLabel" destination="DASH-BUD-P" id="OUT-D-BP"/>
+                        <outlet property="budgetProgressView" destination="DASH-PROG" id="OUT-D-PR"/>
+                        <outlet property="chartContainerView" destination="DASH-CHRT-BOX" id="OUT-D-CB"/>
+                        <outlet property="chartView" destination="DASH-CHRT" id="OUT-D-CH"/>
+                        <outlet property="expensesLabel" destination="DASH-EXP" id="OUT-D-EX"/>
+                        <outlet property="greetingLabel" destination="DASH-GREET" id="OUT-D-GR"/>
+                        <outlet property="heroCardView" destination="DASH-HERO" id="OUT-D-HC"/>
+                        <outlet property="incomeLabel" destination="DASH-INC" id="OUT-D-IN"/>
+                        <outlet property="insightCardView" destination="DASH-INS-BOX" id="OUT-D-IB"/>
+                        <outlet property="insightLabel" destination="DASH-INS-L" id="OUT-D-IL"/>
+                        <outlet property="recentTableView" destination="DASH-TBL" id="OUT-D-TB"/>
+                        <outlet property="savingsLabel" destination="DASH-SAV" id="OUT-D-SV"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="DASH-FR-01" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="100" y="2550"/>
+        </scene>
+
+        <!-- Transactions Navigation & ViewController -->
+        <scene sceneID="SCN-NTX">
+            <objects>
+                <navigationController id="NAV-TX" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Ledger" image="list.bullet.rectangle.portrait" catalog="system" id="TBI-TX"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NB-TX"><rect key="frame" x="0.0" y="59" width="393" height="44"/></navigationBar>
+                    <connections>
+                        <segue destination="TX-VC-01" kind="relationship" relationship="rootViewController" id="SEG-TX-ROOT"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NTX-FR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="1800"/>
+        </scene>
+
+        <scene sceneID="SCN-TX">
+            <objects>
+                <viewController storyboardIdentifier="TransactionsVC" id="TX-VC-01" customClass="TransactionsViewController" customModule="VEYRA" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="TX-ROOT">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <searchBar contentMode="redraw" placeholder="Search merchant, category, notes" translatesAutoresizingMaskIntoConstraints="NO" id="TX-SRCH">
+                                <rect key="frame" x="0.0" y="103" width="393" height="56"/>
+                            </searchBar>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="TX-SEG">
+                                <rect key="frame" x="16" y="165" width="361" height="32"/>
+                                <segments>
+                                    <segment title="All"/>
+                                    <segment title="Income"/>
+                                    <segment title="Expense"/>
+                                </segments>
+                                <connections>
+                                    <action selector="typeFilterChanged:" destination="TX-VC-01" eventType="valueChanged" id="ACT-TX-SEG"/>
+                                </connections>
+                            </segmentedControl>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="TX-TBL">
+                                <rect key="frame" x="0.0" y="205" width="393" height="564"/>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="TX-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="TX-SRCH" firstAttribute="top" secondItem="TX-SAFE" secondAttribute="top" id="TXS-T"/>
+                            <constraint firstItem="TX-SRCH" firstAttribute="leading" secondItem="TX-SAFE" secondAttribute="leading" id="TXS-L"/>
+                            <constraint firstItem="TX-SAFE" firstAttribute="trailing" secondItem="TX-SRCH" secondAttribute="trailing" id="TXS-R"/>
+                            <constraint firstItem="TX-SEG" firstAttribute="top" secondItem="TX-SRCH" secondAttribute="bottom" constant="6" id="TXG-T"/>
+                            <constraint firstItem="TX-SEG" firstAttribute="leading" secondItem="TX-SAFE" secondAttribute="leading" constant="16" id="TXG-L"/>
+                            <constraint firstItem="TX-SAFE" firstAttribute="trailing" secondItem="TX-SEG" secondAttribute="trailing" constant="16" id="TXG-R"/>
+                            <constraint firstItem="TX-TBL" firstAttribute="top" secondItem="TX-SEG" secondAttribute="bottom" constant="8" id="TXT-T"/>
+                            <constraint firstItem="TX-TBL" firstAttribute="leading" secondItem="TX-SAFE" secondAttribute="leading" id="TXT-L"/>
+                            <constraint firstItem="TX-SAFE" firstAttribute="trailing" secondItem="TX-TBL" secondAttribute="trailing" id="TXT-R"/>
+                            <constraint firstItem="TX-SAFE" firstAttribute="bottom" secondItem="TX-TBL" secondAttribute="bottom" id="TXT-B"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Ledger" id="NI-TX">
+                        <barButtonItem key="leftBarButtonItem" title="Sort" id="BBI-TX-SORT">
+                            <connections><action selector="didTapSort:" destination="TX-VC-01" id="ACT-TX-SORT"/></connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="BBI-TX-ADD">
+                            <connections><action selector="didTapAdd:" destination="TX-VC-01" id="ACT-TX-ADD"/></connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="searchBar" destination="TX-SRCH" id="OUT-TX-SRCH"/>
+                        <outlet property="tableView" destination="TX-TBL" id="OUT-TX-TBL"/>
+                        <outlet property="typeSegmentedControl" destination="TX-SEG" id="OUT-TX-SEG"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TX-FR-01" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="2550"/>
+        </scene>
+
+        <!-- Transaction Editor Navigation & ViewController -->
+        <scene sceneID="SCN-TXED-NAV">
+            <objects>
+                <navigationController storyboardIdentifier="TransactionEditorNav" id="TXED-NAV" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NB-TXED"><rect key="frame" x="0.0" y="0.0" width="393" height="56"/></navigationBar>
+                    <connections>
+                        <segue destination="TXED-VC-01" kind="relationship" relationship="rootViewController" id="SEG-TXED-ROOT"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TXED-NFR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="3300"/>
+        </scene>
+
+        <scene sceneID="SCN-TXED">
+            <objects>
+                <viewController storyboardIdentifier="TransactionEditorVC" id="TXED-VC-01" customClass="TransactionEditorViewController" customModule="VEYRA" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="TXED-ROOT">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="TXED-STK">
+                                <rect key="frame" x="20" y="76" width="353" height="520"/>
+                                <subviews>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" selectedSegmentIndex="1" translatesAutoresizingMaskIntoConstraints="NO" id="TXED-SEG">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="32"/>
+                                        <segments>
+                                            <segment title="Income"/>
+                                            <segment title="Expense"/>
+                                        </segments>
+                                        <connections><action selector="typeChanged:" destination="TXED-VC-01" eventType="valueChanged" id="ACT-TXED-SEG"/></connections>
+                                    </segmentedControl>
+                                    <textField opaque="NO" contentMode="scaleToFill" placeholder="Title (e.g. Grocery Store)" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="TXED-TITLE">
+                                        <rect key="frame" x="0.0" y="43" width="353" height="46"/>
+                                        <constraints><constraint firstAttribute="height" constant="46" id="TXED-TH"/></constraints>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" placeholder="Amount" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="TXED-AMT">
+                                        <rect key="frame" x="0.0" y="101" width="353" height="46"/>
+                                        <constraints><constraint firstAttribute="height" constant="46" id="TXED-AH"/></constraints>
+                                        <textInputTraits key="textInputTraits" keyboardType="decimalPad"/>
+                                    </textField>
+                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="TXED-CAT-ROW">
+                                        <rect key="frame" x="0.0" y="159" width="353" height="44"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TXED-CAT">
+                                                <rect key="frame" x="0.0" y="0.0" width="245" height="44"/>
+                                                <state key="normal" title="Category"/>
+                                                <connections><action selector="didTapSelectCategory:" destination="TXED-VC-01" eventType="touchUpInside" id="ACT-TXED-CAT"/></connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TXED-ADDCAT">
+                                                <rect key="frame" x="253" y="0.0" width="100" height="44"/>
+                                                <constraints><constraint firstAttribute="width" constant="100" id="TXED-ACW"/></constraints>
+                                                <state key="normal" title="+ Custom"/>
+                                                <connections><action selector="didTapAddCustomCategory:" destination="TXED-VC-01" eventType="touchUpInside" id="ACT-TXED-AC"/></connections>
+                                            </button>
+                                        </subviews>
+                                        <constraints><constraint firstAttribute="height" constant="44" id="TXED-CRH"/></constraints>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TXED-METH">
+                                        <rect key="frame" x="0.0" y="215" width="353" height="44"/>
+                                        <constraints><constraint firstAttribute="height" constant="44" id="TXED-MH"/></constraints>
+                                        <state key="normal" title="Method: Card"/>
+                                        <connections><action selector="didTapSelectPaymentMethod:" destination="TXED-VC-01" eventType="touchUpInside" id="ACT-TXED-METH"/></connections>
+                                    </button>
+                                    <datePicker contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" datePickerMode="dateAndTime" translatesAutoresizingMaskIntoConstraints="NO" id="TXED-DATE">
+                                        <rect key="frame" x="0.0" y="271" width="353" height="44"/>
+                                    </datePicker>
+                                    <textField opaque="NO" contentMode="scaleToFill" placeholder="Notes (optional)" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="TXED-NOTES">
+                                        <rect key="frame" x="0.0" y="327" width="353" height="46"/>
+                                        <constraints><constraint firstAttribute="height" constant="46" id="TXED-NH"/></constraints>
+                                    </textField>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TXED-SAVE">
+                                        <rect key="frame" x="0.0" y="385" width="353" height="52"/>
+                                        <constraints><constraint firstAttribute="height" constant="52" id="TXED-SH"/></constraints>
+                                        <state key="normal" title="Save Transaction"/>
+                                        <connections><action selector="didTapSave:" destination="TXED-VC-01" eventType="touchUpInside" id="ACT-TXED-SAVE"/></connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="TXED-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="TXED-STK" firstAttribute="top" secondItem="TXED-SAFE" secondAttribute="top" constant="16" id="TXED-ST"/>
+                            <constraint firstItem="TXED-STK" firstAttribute="leading" secondItem="TXED-SAFE" secondAttribute="leading" constant="20" id="TXED-SL"/>
+                            <constraint firstItem="TXED-SAFE" firstAttribute="trailing" secondItem="TXED-STK" secondAttribute="trailing" constant="20" id="TXED-SR"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Transaction" id="NI-TXED">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="BBI-TXED-CAN">
+                            <connections><action selector="didTapCancel:" destination="TXED-VC-01" id="ACT-TXED-CAN"/></connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="amountField" destination="TXED-AMT" id="OUT-TXED-AMT"/>
+                        <outlet property="categoryButton" destination="TXED-CAT" id="OUT-TXED-CAT"/>
+                        <outlet property="datePicker" destination="TXED-DATE" id="OUT-TXED-DATE"/>
+                        <outlet property="notesField" destination="TXED-NOTES" id="OUT-TXED-NOTES"/>
+                        <outlet property="paymentMethodButton" destination="TXED-METH" id="OUT-TXED-METH"/>
+                        <outlet property="saveButton" destination="TXED-SAVE" id="OUT-TXED-SAVE"/>
+                        <outlet property="titleField" destination="TXED-TITLE" id="OUT-TXED-TITLE"/>
+                        <outlet property="typeSegmentedControl" destination="TXED-SEG" id="OUT-TXED-SEG"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TXED-FR-01" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="900" y="4050"/>
+        </scene>
+
+        <!-- Plan Navigation & Budgets/Goals ViewController -->
+        <scene sceneID="SCN-NPLAN">
+            <objects>
+                <navigationController id="NAV-PLAN" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Plan" image="chart.pie.fill" catalog="system" id="TBI-PLAN"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NB-PLAN"><rect key="frame" x="0.0" y="59" width="393" height="44"/></navigationBar>
+                    <connections>
+                        <segue destination="PLAN-VC-01" kind="relationship" relationship="rootViewController" id="SEG-PLAN-ROOT"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NPLAN-FR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1700" y="1800"/>
+        </scene>
+
+        <scene sceneID="SCN-PLAN">
+            <objects>
+                <viewController storyboardIdentifier="BudgetsAndGoalsVC" id="PLAN-VC-01" customClass="BudgetsAndGoalsViewController" customModule="VEYRA" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="PLAN-ROOT">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="PLAN-SEG">
+                                <rect key="frame" x="16" y="110" width="361" height="32"/>
+                                <segments>
+                                    <segment title="Smart Budgets"/>
+                                    <segment title="Savings Goals"/>
+                                </segments>
+                                <connections><action selector="modeChanged:" destination="PLAN-VC-01" eventType="valueChanged" id="ACT-PLAN-SEG"/></connections>
+                            </segmentedControl>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PLAN-CARD">
+                                <rect key="frame" x="16" y="152" width="361" height="84"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Monthly Budgets" translatesAutoresizingMaskIntoConstraints="NO" id="PLAN-CT">
+                                        <rect key="frame" x="16" y="14" width="329" height="22"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Summary" translatesAutoresizingMaskIntoConstraints="NO" id="PLAN-CD">
+                                        <rect key="frame" x="16" y="42" width="329" height="20"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <color key="textColor" red="0.004" green="0.820" blue="0.459" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </label>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="82" id="PC-H"/>
+                                    <constraint firstItem="PLAN-CT" firstAttribute="top" secondItem="PLAN-CARD" secondAttribute="top" constant="14" id="PC-TT"/>
+                                    <constraint firstItem="PLAN-CT" firstAttribute="leading" secondItem="PLAN-CARD" secondAttribute="leading" constant="16" id="PC-TL"/>
+                                    <constraint firstAttribute="trailing" secondItem="PLAN-CT" secondAttribute="trailing" constant="16" id="PC-TR"/>
+                                    <constraint firstItem="PLAN-CD" firstAttribute="top" secondItem="PLAN-CT" secondAttribute="bottom" constant="6" id="PC-DT"/>
+                                    <constraint firstItem="PLAN-CD" firstAttribute="leading" secondItem="PLAN-CARD" secondAttribute="leading" constant="16" id="PC-DL"/>
+                                    <constraint firstAttribute="trailing" secondItem="PLAN-CD" secondAttribute="trailing" constant="16" id="PC-DR"/>
+                                </constraints>
+                            </view>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="PLAN-TBL">
+                                <rect key="frame" x="0.0" y="246" width="393" height="523"/>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="PLAN-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="PLAN-SEG" firstAttribute="top" secondItem="PLAN-SAFE" secondAttribute="top" constant="8" id="PSG-T"/>
+                            <constraint firstItem="PLAN-SEG" firstAttribute="leading" secondItem="PLAN-SAFE" secondAttribute="leading" constant="16" id="PSG-L"/>
+                            <constraint firstItem="PLAN-SAFE" firstAttribute="trailing" secondItem="PLAN-SEG" secondAttribute="trailing" constant="16" id="PSG-R"/>
+                            <constraint firstItem="PLAN-CARD" firstAttribute="top" secondItem="PLAN-SEG" secondAttribute="bottom" constant="12" id="PC-TOP"/>
+                            <constraint firstItem="PLAN-CARD" firstAttribute="leading" secondItem="PLAN-SAFE" secondAttribute="leading" constant="16" id="PC-L"/>
+                            <constraint firstItem="PLAN-SAFE" firstAttribute="trailing" secondItem="PLAN-CARD" secondAttribute="trailing" constant="16" id="PC-R"/>
+                            <constraint firstItem="PLAN-TBL" firstAttribute="top" secondItem="PLAN-CARD" secondAttribute="bottom" constant="8" id="PT-T"/>
+                            <constraint firstItem="PLAN-TBL" firstAttribute="leading" secondItem="PLAN-SAFE" secondAttribute="leading" id="PT-L"/>
+                            <constraint firstItem="PLAN-SAFE" firstAttribute="trailing" secondItem="PLAN-TBL" secondAttribute="trailing" id="PT-R"/>
+                            <constraint firstItem="PLAN-SAFE" firstAttribute="bottom" secondItem="PLAN-TBL" secondAttribute="bottom" id="PT-B"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Plan" id="NI-PLAN">
+                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="BBI-PLAN-ADD">
+                            <connections><action selector="didTapAdd:" destination="PLAN-VC-01" id="ACT-PLAN-ADD"/></connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="modeSegmentedControl" destination="PLAN-SEG" id="OUT-PL-SEG"/>
+                        <outlet property="summaryCardView" destination="PLAN-CARD" id="OUT-PL-CARD"/>
+                        <outlet property="summaryDetailLabel" destination="PLAN-CD" id="OUT-PL-DET"/>
+                        <outlet property="summaryTitleLabel" destination="PLAN-CT" id="OUT-PL-TIT"/>
+                        <outlet property="tableView" destination="PLAN-TBL" id="OUT-PL-TBL"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="PLAN-FR-01" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1700" y="2550"/>
+        </scene>
+
+        <!-- Insights & Analytics Navigation & ViewController -->
+        <scene sceneID="SCN-NINS">
+            <objects>
+                <navigationController id="NAV-INS" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Insights" image="sparkles" catalog="system" id="TBI-INS"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NB-INS"><rect key="frame" x="0.0" y="59" width="393" height="44"/></navigationBar>
+                    <connections>
+                        <segue destination="INS-VC-01" kind="relationship" relationship="rootViewController" id="SEG-INS-ROOT"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NINS-FR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2500" y="1800"/>
+        </scene>
+
+        <scene sceneID="SCN-INS">
+            <objects>
+                <viewController storyboardIdentifier="InsightsAndAnalyticsVC" id="INS-VC-01" customClass="InsightsAndAnalyticsViewController" customModule="VEYRA" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="INS-ROOT">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="INS-SEG">
+                                <rect key="frame" x="16" y="110" width="361" height="32"/>
+                                <segments>
+                                    <segment title="AI Insights"/>
+                                    <segment title="Analytics"/>
+                                </segments>
+                                <connections><action selector="modeChanged:" destination="INS-VC-01" eventType="valueChanged" id="ACT-INS-SEG"/></connections>
+                            </segmentedControl>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" selectedSegmentIndex="1" translatesAutoresizingMaskIntoConstraints="NO" id="INS-TF">
+                                <rect key="frame" x="16" y="148" width="361" height="32"/>
+                                <segments>
+                                    <segment title="Week"/>
+                                    <segment title="Month"/>
+                                    <segment title="Year"/>
+                                </segments>
+                                <connections><action selector="timeframeChanged:" destination="INS-VC-01" eventType="valueChanged" id="ACT-INS-TF"/></connections>
+                            </segmentedControl>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="INS-CARD">
+                                <rect key="frame" x="16" y="188" width="361" height="84"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Monthly Summary" numberOfLines="3" translatesAutoresizingMaskIntoConstraints="NO" id="INS-SUM">
+                                        <rect key="frame" x="14" y="12" width="333" height="60"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </label>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="84" id="IC-H"/>
+                                    <constraint firstItem="INS-SUM" firstAttribute="top" secondItem="INS-CARD" secondAttribute="top" constant="12" id="IC-T"/>
+                                    <constraint firstItem="INS-SUM" firstAttribute="leading" secondItem="INS-CARD" secondAttribute="leading" constant="14" id="IC-L"/>
+                                    <constraint firstAttribute="trailing" secondItem="INS-SUM" secondAttribute="trailing" constant="14" id="IC-R"/>
+                                    <constraint firstAttribute="bottom" secondItem="INS-SUM" secondAttribute="bottom" constant="12" id="IC-B"/>
+                                </constraints>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="INS-CHRT" customClass="VeyraBarChartView" customModule="VEYRA" customModuleProvider="target">
+                                <rect key="frame" x="16" y="280" width="361" height="110"/>
+                                <constraints><constraint firstAttribute="height" constant="110" id="ICH-H"/></constraints>
+                            </view>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="INS-TBL">
+                                <rect key="frame" x="0.0" y="398" width="393" height="310"/>
+                            </tableView>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="INS-EXP-STK">
+                                <rect key="frame" x="16" y="716" width="361" height="44"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="INS-CSV">
+                                        <rect key="frame" x="0.0" y="0.0" width="175.5" height="44"/>
+                                        <state key="normal" title="Export CSV"/>
+                                        <connections><action selector="didTapExportCSV:" destination="INS-VC-01" eventType="touchUpInside" id="ACT-INS-CSV"/></connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="INS-PDF">
+                                        <rect key="frame" x="185.5" y="0.0" width="175.5" height="44"/>
+                                        <state key="normal" title="Export PDF"/>
+                                        <connections><action selector="didTapExportPDF:" destination="INS-VC-01" eventType="touchUpInside" id="ACT-INS-PDF"/></connections>
+                                    </button>
+                                </subviews>
+                                <constraints><constraint firstAttribute="height" constant="44" id="IES-H"/></constraints>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="INS-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="INS-SEG" firstAttribute="top" secondItem="INS-SAFE" secondAttribute="top" constant="8" id="IS-T"/>
+                            <constraint firstItem="INS-SEG" firstAttribute="leading" secondItem="INS-SAFE" secondAttribute="leading" constant="16" id="IS-L"/>
+                            <constraint firstItem="INS-SAFE" firstAttribute="trailing" secondItem="INS-SEG" secondAttribute="trailing" constant="16" id="IS-R"/>
+                            <constraint firstItem="INS-TF" firstAttribute="top" secondItem="INS-SEG" secondAttribute="bottom" constant="8" id="ITF-T"/>
+                            <constraint firstItem="INS-TF" firstAttribute="leading" secondItem="INS-SAFE" secondAttribute="leading" constant="16" id="ITF-L"/>
+                            <constraint firstItem="INS-SAFE" firstAttribute="trailing" secondItem="INS-TF" secondAttribute="trailing" constant="16" id="ITF-R"/>
+                            <constraint firstItem="INS-CARD" firstAttribute="top" secondItem="INS-TF" secondAttribute="bottom" constant="10" id="IC-TOP"/>
+                            <constraint firstItem="INS-CARD" firstAttribute="leading" secondItem="INS-SAFE" secondAttribute="leading" constant="16" id="IC-L2"/>
+                            <constraint firstItem="INS-SAFE" firstAttribute="trailing" secondItem="INS-CARD" secondAttribute="trailing" constant="16" id="IC-R2"/>
+                            <constraint firstItem="INS-CHRT" firstAttribute="top" secondItem="INS-CARD" secondAttribute="bottom" constant="8" id="ICH-T"/>
+                            <constraint firstItem="INS-CHRT" firstAttribute="leading" secondItem="INS-SAFE" secondAttribute="leading" constant="16" id="ICH-L"/>
+                            <constraint firstItem="INS-SAFE" firstAttribute="trailing" secondItem="INS-CHRT" secondAttribute="trailing" constant="16" id="ICH-R"/>
+                            <constraint firstItem="INS-TBL" firstAttribute="top" secondItem="INS-CHRT" secondAttribute="bottom" constant="6" id="ITB-T"/>
+                            <constraint firstItem="INS-TBL" firstAttribute="leading" secondItem="INS-SAFE" secondAttribute="leading" id="ITB-L"/>
+                            <constraint firstItem="INS-SAFE" firstAttribute="trailing" secondItem="INS-TBL" secondAttribute="trailing" id="ITB-R"/>
+                            <constraint firstItem="INS-EXP-STK" firstAttribute="top" secondItem="INS-TBL" secondAttribute="bottom" constant="8" id="IES-T"/>
+                            <constraint firstItem="INS-EXP-STK" firstAttribute="leading" secondItem="INS-SAFE" secondAttribute="leading" constant="16" id="IES-L"/>
+                            <constraint firstItem="INS-SAFE" firstAttribute="trailing" secondItem="INS-EXP-STK" secondAttribute="trailing" constant="16" id="IES-R"/>
+                            <constraint firstItem="INS-SAFE" firstAttribute="bottom" secondItem="INS-EXP-STK" secondAttribute="bottom" constant="8" id="IES-B"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Insights" id="NI-INS"/>
+                    <connections>
+                        <outlet property="chartView" destination="INS-CHRT" id="OUT-INS-CHRT"/>
+                        <outlet property="exportCSVButton" destination="INS-CSV" id="OUT-INS-CSV"/>
+                        <outlet property="exportPDFButton" destination="INS-PDF" id="OUT-INS-PDF"/>
+                        <outlet property="modeSegmentedControl" destination="INS-SEG" id="OUT-INS-SEG"/>
+                        <outlet property="summaryCardView" destination="INS-CARD" id="OUT-INS-CARD"/>
+                        <outlet property="summaryLabel" destination="INS-SUM" id="OUT-INS-SUM"/>
+                        <outlet property="tableView" destination="INS-TBL" id="OUT-INS-TBL"/>
+                        <outlet property="timeframeSegmentedControl" destination="INS-TF" id="OUT-INS-TF"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="INS-FR-01" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2500" y="2550"/>
+        </scene>
+
+        <!-- Settings Navigation & ViewController -->
+        <scene sceneID="SCN-NSET">
+            <objects>
+                <navigationController id="NAV-SET" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Settings" image="gearshape.fill" catalog="system" id="TBI-SET"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NB-SET"><rect key="frame" x="0.0" y="59" width="393" height="44"/></navigationBar>
+                    <connections>
+                        <segue destination="SET-VC-01" kind="relationship" relationship="rootViewController" id="SEG-SET-ROOT"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NSET-FR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3300" y="1800"/>
+        </scene>
+
+        <scene sceneID="SCN-SET">
+            <objects>
+                <viewController storyboardIdentifier="SettingsVC" id="SET-VC-01" customClass="SettingsViewController" customModule="VEYRA" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="SET-ROOT">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="SET-TBL">
+                                <rect key="frame" x="0.0" y="103" width="393" height="666"/>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="SET-SAFE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="SET-TBL" firstAttribute="top" secondItem="SET-SAFE" secondAttribute="top" id="ST-T"/>
+                            <constraint firstItem="SET-TBL" firstAttribute="leading" secondItem="SET-SAFE" secondAttribute="leading" id="ST-L"/>
+                            <constraint firstItem="SET-SAFE" firstAttribute="trailing" secondItem="SET-TBL" secondAttribute="trailing" id="ST-R"/>
+                            <constraint firstItem="SET-SAFE" firstAttribute="bottom" secondItem="SET-TBL" secondAttribute="bottom" id="ST-B"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Settings" id="NI-SET"/>
+                    <connections>
+                        <outlet property="tableView" destination="SET-TBL" id="OUT-SET-TBL"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="SET-FR-01" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3300" y="2550"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="BrandLogo" width="1024" height="1024"/>
+        <image name="chart.pie.fill" catalog="system" width="128" height="123"/>
+        <image name="gearshape.fill" catalog="system" width="128" height="123"/>
+        <image name="house.fill" catalog="system" width="128" height="104"/>
+        <image name="list.bullet.rectangle.portrait" catalog="system" width="115" height="128"/>
+        <image name="sparkles" catalog="system" width="115" height="128"/>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color white="0.949" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.231" blue="0.188" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

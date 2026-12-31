@@ -7,70 +7,36 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A4D6A33601632FAFEF03132B /* AppCoordinator.swift */ = {isa = PBXBuildFile; fileRef = 9F8ED94CE8808E5213D3715F; };
-		5D4F70178F55ED8B266E5B83 /* AppEnvironment.swift */ = {isa = PBXBuildFile; fileRef = E9FEC9FD8128100C00E2BD9A; };
-		1BA8A52DE38C42542E11CA89 /* MainTabShellView.swift */ = {isa = PBXBuildFile; fileRef = DEA8FE7EF2E44B41F9C5A171; };
-		FF6B3BD1258963306ED04875 /* VEYRAApp.swift */ = {isa = PBXBuildFile; fileRef = C96BCBDE178140BBC1961C39; };
-		367F5D227134C818F159FC28 /* BiometricAuthService.swift */ = {isa = PBXBuildFile; fileRef = 5DBACBBB5A01526703E8CBE5; };
-		E3BC5FE9BED34DFA91E3E56D /* VeyraModelContainer.swift */ = {isa = PBXBuildFile; fileRef = 8D06E5FB755B11598E1105F3; };
-		200B13D09F127C6DDF85B27E /* NetworkClient.swift */ = {isa = PBXBuildFile; fileRef = 87092F456D372CB6296B55E1; };
-		E14DDB49DD099A3889156590 /* NotificationService.swift */ = {isa = PBXBuildFile; fileRef = 3EA863ADC6B3968711ED1F96; };
-		D97CBC7A16C6D78828CBAAD1 /* KeychainStore.swift */ = {isa = PBXBuildFile; fileRef = E01CC13FCB679F978B9100B4; };
-		973A038E8DF086B24D1D6C01 /* AppConfiguration.swift */ = {isa = PBXBuildFile; fileRef = CC0428CD714A19CA02117BEF; };
-		9598A27952FA8BBC70E4978F /* Formatters.swift */ = {isa = PBXBuildFile; fileRef = C5C0D2FF88826D1D471A6D35; };
-		7972E3401D4CEB58D1C92DB0 /* PrivacyLogger.swift */ = {isa = PBXBuildFile; fileRef = D34CE42B328F983BB3692740; };
-		985D1AA8A105A9B65041232B /* WidgetSnapshotStore.swift */ = {isa = PBXBuildFile; fileRef = A6D7E6EB0D7A0B7F5DE19E40; };
-		F267AC83BF10A1319D270E82 /* PreviewDataSeeder.swift */ = {isa = PBXBuildFile; fileRef = 927EF959FAB53E7EAD45F1AF; };
-		498F66FBBD64CA29676AC72B /* DomainMappers.swift */ = {isa = PBXBuildFile; fileRef = DBFF9E1F1852E6F5C03EBCC9; };
-		EE03BA79E59F581026798C4C /* SwiftDataModels.swift */ = {isa = PBXBuildFile; fileRef = F029E9EC664BB4FD6BE51222; };
-		6DBB74EC352823E832811EB7 /* AIInsightsRepository.swift */ = {isa = PBXBuildFile; fileRef = 650AA6308AF2EBDEF1893D7F; };
-		ED99D7FDF7256FD8BEDC556F /* AuthRepository.swift */ = {isa = PBXBuildFile; fileRef = 3D53C364AB18B5C55703EF43; };
-		B4C432EA9E7E951E310AF6AA /* SwiftDataFinanceRepository.swift */ = {isa = PBXBuildFile; fileRef = 7699C65B7AE5844CBE479A23; };
-		51E20078EB6586D72E3465A6 /* VeyraColors.swift */ = {isa = PBXBuildFile; fileRef = A3A350201F3EA8F54F4DBC2A; };
-		CB52506B091623CAEAF4FEFC /* VeyraBrandMark.swift */ = {isa = PBXBuildFile; fileRef = D0F37D1930A692B2907FB865; };
-		51A7C55C391A20F4589558D0 /* VeyraComponents.swift */ = {isa = PBXBuildFile; fileRef = CCA41D717E435C7F3B7869BD; };
-		B6BB6A41DF71B239A92D881B /* VeyraTheme.swift */ = {isa = PBXBuildFile; fileRef = E1AAE1C79DDB44EE7C40A5B6; };
-		D98CE917B2B89F39FBD3B845 /* VeyraTypography.swift */ = {isa = PBXBuildFile; fileRef = 34F351B8AACA385B33C0CEF6; };
-		9DECBD00A7DD564BA2830813 /* AIInsight.swift */ = {isa = PBXBuildFile; fileRef = 27EAD3BDA81EC7236CDC25AA; };
-		C0C7AECE7CB9563131B6E065 /* Budget.swift */ = {isa = PBXBuildFile; fileRef = FAEDA267EBCF4C71396D968A; };
-		EEA43DCE85CE9E7D2AEE35F0 /* SavingsGoal.swift */ = {isa = PBXBuildFile; fileRef = 3D0377021B87B078ADFBA42F; };
-		49834C5DCF311D9CD486EC01 /* Transaction.swift */ = {isa = PBXBuildFile; fileRef = 11347B62A6777207D39ACFF0; };
-		178868F18196A243F483F5C8 /* UserProfile.swift */ = {isa = PBXBuildFile; fileRef = C8A138A434F83FA981FC817B; };
-		4F0C7CEF72D6A8F84F36ED9F /* Repositories.swift */ = {isa = PBXBuildFile; fileRef = 85A6CFEE9F2B4717D70FBD6C; };
-		1A2E1DC547EC26EE658E0612 /* AnalyticsAndReportUseCase.swift */ = {isa = PBXBuildFile; fileRef = 661DBDC83AEA600F9F7D1CA9; };
-		68E24BA436E95E5A912C3053 /* BudgetProgressUseCase.swift */ = {isa = PBXBuildFile; fileRef = 2FF33D51B2C6B68ADBEEE34D; };
-		DF7D55B86B86ABCE1EFD457A /* DashboardSummaryUseCase.swift */ = {isa = PBXBuildFile; fileRef = C1A583A6E54C677FE69626CF; };
-		A2C59728E6E6DC6257A53BE0 /* LocalFinancialInsightEngine.swift */ = {isa = PBXBuildFile; fileRef = 3B1C036364B4FC7B59B72269; };
-		08F8E195F5F8FAC2325809C1 /* AIInsightsView.swift */ = {isa = PBXBuildFile; fileRef = 25A2EEEC47572E2AB0AFBE13; };
-		CB088283934A01C3A53F6FCA /* AIInsightsViewModel.swift */ = {isa = PBXBuildFile; fileRef = 357B19D82644E3612DB47E5E; };
-		0964BDF8D3FFD40C359CD913 /* IntelligenceHubView.swift */ = {isa = PBXBuildFile; fileRef = D3355ED851525023D0B7A1BB; };
-		3EAAD0D4624E9868ADB7BACA /* AnalyticsView.swift */ = {isa = PBXBuildFile; fileRef = 243D3DF6322FA2995ADDCFF2; };
-		6B9E5F6C1CE9BF1B1E64998E /* AnalyticsViewModel.swift */ = {isa = PBXBuildFile; fileRef = 462FF12C9392A18E1C7E60C0; };
-		5A6201B3379C02623BF9DDD4 /* AuthenticationView.swift */ = {isa = PBXBuildFile; fileRef = C4CF5F59271F6621E71E5984; };
-		6EC1EC6BA536A893C5D5EF4C /* AuthenticationViewModel.swift */ = {isa = PBXBuildFile; fileRef = C68F5B8E2CFA6AA31718736F; };
-		154AD368A6447205440EF39B /* BiometricLockView.swift */ = {isa = PBXBuildFile; fileRef = D6A097424B9BF3224303F835; };
-		A4ECBA8C77C901BBD76A9BC4 /* BudgetsView.swift */ = {isa = PBXBuildFile; fileRef = 062930FEA369F4140D22E3E3; };
-		B75B240ABE3FF42CD905DEE0 /* BudgetsViewModel.swift */ = {isa = PBXBuildFile; fileRef = B0B574CB93BFA37D8B9B2AD1; };
-		A61A390FCD60C173783F4C76 /* PlanningHubView.swift */ = {isa = PBXBuildFile; fileRef = 235824824CCADFE24334F25C; };
-		868FE4025DB50852D1666D81 /* DashboardView.swift */ = {isa = PBXBuildFile; fileRef = B13007583D04C12079F5D16B; };
-		FB38DB74A9F43BC4587FB368 /* DashboardViewModel.swift */ = {isa = PBXBuildFile; fileRef = C9C93F6ED67C2A369B7D0A96; };
-		EBBE166EEE93DB6153DF576E /* OnboardingView.swift */ = {isa = PBXBuildFile; fileRef = 1D6F1B13975DABC7B6A17A4D; };
-		75E85B0A0411CC8C24FCC703 /* ProfileSetupView.swift */ = {isa = PBXBuildFile; fileRef = DF686E9F016C68689ADF2A3C; };
-		3F1493974311F1A53C28C46C /* SavingsGoalsView.swift */ = {isa = PBXBuildFile; fileRef = 2479D90DC471667218EB9A14; };
-		8D07C0DFD89B80675FC8AAF3 /* SavingsGoalsViewModel.swift */ = {isa = PBXBuildFile; fileRef = FA036EDA2A50DB974E9D34CE; };
-		22BFBDB7B6E93961D45B33FF /* SettingsView.swift */ = {isa = PBXBuildFile; fileRef = F033EDB9BDC685B14273B4AD; };
-		4AF2A792840B9A83D510F323 /* TransactionEditorView.swift */ = {isa = PBXBuildFile; fileRef = 314BD39A29AE1F4F18D3D61D; };
-		419044F18E2BD9F5FDBBC97F /* TransactionsView.swift */ = {isa = PBXBuildFile; fileRef = 73C5B5442AC07C1018D81FCA; };
-		251319B87CFF9F16A8069A01 /* TransactionsViewModel.swift */ = {isa = PBXBuildFile; fileRef = 8064F1573261E6E80BB87399; };
+		07FA468B9DA0392663A2CB4A /* AppDelegate.swift */ = {isa = PBXBuildFile; fileRef = BE1143399CC0EFDCF55D4E3B; };
+		0F5FDEE0A2B6E401A7060344 /* SceneDelegate.swift */ = {isa = PBXBuildFile; fileRef = E60FEDBE0373F4077FF72572; };
+		90F6A67229C36C5EAD0CFCFF /* AppConfiguration.swift */ = {isa = PBXBuildFile; fileRef = A0992FD61777FA1C32F686B8; };
+		54D1776769508B746F88DBC7 /* NetworkClient.swift */ = {isa = PBXBuildFile; fileRef = EE0DE8755B2912F63294EE4B; };
+		C1B8750464F1548FAD0641D1 /* SecurityServices.swift */ = {isa = PBXBuildFile; fileRef = 7048E8223E3D7E6C3A92D8B1; };
+		3B4FB9C70DB7FBB3F6154F19 /* FinanceRepository.swift */ = {isa = PBXBuildFile; fileRef = 4EAEF9F918C517CC306E8528; };
+		D142C465F1F716FDCD06ABB0 /* SwiftDataStore.swift */ = {isa = PBXBuildFile; fileRef = 467A7FB5BE7CA295C6235CEF; };
+		9DF5243FAB051DFA5396F164 /* VeyraDesignSystem.swift */ = {isa = PBXBuildFile; fileRef = 0A71C7506DC366AF0AA66859; };
+		C7152F6BE87C244B14444A52 /* FinanceModels.swift */ = {isa = PBXBuildFile; fileRef = 79B9A0196E3AD02D03034082; };
+		2302E9DD76A7177EF38A1D22 /* FinanceUseCases.swift */ = {isa = PBXBuildFile; fileRef = EB18F3CBDF73929DD28E41E1; };
+		DABF1FF7992091A19908CCAD /* AuthViewController.swift */ = {isa = PBXBuildFile; fileRef = E94294F67B2AB7ECE1EED1DD; };
+		3DD44D1E6F5337E3F08E2297 /* BiometricLockViewController.swift */ = {isa = PBXBuildFile; fileRef = B2E39F5ED6E71ECEE9DDEF24; };
+		CC942002D8F2FCB3D3DF7942 /* BudgetsAndGoalsViewController.swift */ = {isa = PBXBuildFile; fileRef = D9C474D630933D59A345DBF4; };
+		83AE27B640AC5D90DE6F5FF9 /* DashboardViewController.swift */ = {isa = PBXBuildFile; fileRef = 8594941A77BE996683B4FE4B; };
+		87CC3F6067835DCBEC415B36 /* InsightsAndAnalyticsViewController.swift */ = {isa = PBXBuildFile; fileRef = 90D0617237FB0EDBA1AD8286; };
+		8C723AE4DE756861E0A110C6 /* OnboardingViewController.swift */ = {isa = PBXBuildFile; fileRef = 675E78A1C89D6EA246FDDA97; };
+		220EC1C084E226DBED3B0440 /* ProfileSetupViewController.swift */ = {isa = PBXBuildFile; fileRef = 48A975E6866D609B76ACD109; };
+		5A042C599DEFCE712101C411 /* SettingsViewController.swift */ = {isa = PBXBuildFile; fileRef = 1DE6BC5D53DC67EF669A48CA; };
+		AEAA44DF8ABFAE233C1F5FAA /* TransactionEditorViewController.swift */ = {isa = PBXBuildFile; fileRef = 057A98CA6DED4B7B666CB39F; };
+		90AC39EF72DA19ADBCE9C131 /* TransactionsViewController.swift */ = {isa = PBXBuildFile; fileRef = 7A323E1F177B93BDCB67F30D; };
 		BBE4BDA109F3E121D21F1529 /* VEYRAWidgets.swift */ = {isa = PBXBuildFile; fileRef = E492CC6B119C90F79E0A6C86; };
 		2E17231FE4BC0C263F6207A4 /* SwiftDataRepositoryTests.swift */ = {isa = PBXBuildFile; fileRef = 153C249ACA4DD0B9707D1869; };
 		44D534196E74F30E9390C4F5 /* FinanceUseCasesTests.swift */ = {isa = PBXBuildFile; fileRef = 49F90702DF662AF77EE576E0; };
 		C74D017F5293652DEEF60BA0 /* TestDoubles.swift */ = {isa = PBXBuildFile; fileRef = FB24DF7F1A986DF0BA5E0B1A; };
-		9F8740C68BE7535411F6F5C9 /* ViewModelTests.swift */ = {isa = PBXBuildFile; fileRef = 267779C6068564DAC649B9AA; };
 		C806C72254249CECA29AEE32 /* VEYRAUITests.swift */ = {isa = PBXBuildFile; fileRef = DF8B99E2E7EAFBB61C507901; };
 		D7B20D9B19A578525C2933CD /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = CC51F7E7539D5600904EE723; };
 		77587BD33A4F82ABFBF719D2 /* Localizable.xcstrings */ = {isa = PBXBuildFile; fileRef = 8F3A3D660D14A03E5DE7BDB1; };
 		7A9FDF16892970CA22E7F9DB /* PrivacyInfo.xcprivacy */ = {isa = PBXBuildFile; fileRef = 23567B56A6F28BDBE7AF390D; };
+		8459C2DA6CF1709E3798AC6E /* Main.storyboard */ = {isa = PBXBuildFile; fileRef = 5535274918E66760DA9C0A05; };
+		503961897D60AF32034B2677 /* LaunchScreen.storyboard */ = {isa = PBXBuildFile; fileRef = 8D8442AE651CCD2E28F1585A; };
 		98217A486E50A05EB2EC4C78 /* VEYRAWidgets.appex */ = {isa = PBXBuildFile; fileRef = 08B872E88DE7C1B4E3D207E4; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, );}; };
 /* End PBXBuildFile section */
 
@@ -118,6 +84,8 @@
 		CC51F7E7539D5600904EE723 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "VEYRA/Resources/Assets.xcassets"; sourceTree = "<group>"; };
 		8F3A3D660D14A03E5DE7BDB1 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = "Localizable.xcstrings"; path = "VEYRA/Resources/Localizable.xcstrings"; sourceTree = "<group>"; };
 		23567B56A6F28BDBE7AF390D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "PrivacyInfo.xcprivacy"; path = "VEYRA/Resources/PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
+		5535274918E66760DA9C0A05 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = "Main.storyboard"; path = "VEYRA/Storyboards/Main.storyboard"; sourceTree = "<group>"; };
+		8D8442AE651CCD2E28F1585A /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = "LaunchScreen.storyboard"; path = "VEYRA/Resources/Base.lproj/LaunchScreen.storyboard"; sourceTree = "<group>"; };
 		F1081DE1A2804BF62E52B5ED /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "VEYRA/Resources/Info.plist"; sourceTree = "<group>"; };
 		824384BEFC9A8F5252159922 /* VEYRA.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "VEYRA.entitlements"; path = "VEYRA/Resources/VEYRA.entitlements"; sourceTree = "<group>"; };
 		BA4D6850D0CDD1BBA91E16E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "VEYRAWidgets/Info.plist"; sourceTree = "<group>"; };
@@ -126,98 +94,38 @@
 		08B872E88DE7C1B4E3D207E4 /* VEYRAWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VEYRAWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D95D24F9632DD3EF13806769 /* VEYRATests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VEYRATests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		49934D21E82935781A081207 /* VEYRAUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VEYRAUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		9F8ED94CE8808E5213D3715F /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppCoordinator.swift"; path = "VEYRA/App/AppCoordinator.swift"; sourceTree = "<group>"; };
-		E9FEC9FD8128100C00E2BD9A /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppEnvironment.swift"; path = "VEYRA/App/AppEnvironment.swift"; sourceTree = "<group>"; };
-		DEA8FE7EF2E44B41F9C5A171 /* MainTabShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MainTabShellView.swift"; path = "VEYRA/App/MainTabShellView.swift"; sourceTree = "<group>"; };
-		C96BCBDE178140BBC1961C39 /* VEYRAApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VEYRAApp.swift"; path = "VEYRA/App/VEYRAApp.swift"; sourceTree = "<group>"; };
-		5DBACBBB5A01526703E8CBE5 /* BiometricAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BiometricAuthService.swift"; path = "VEYRA/Core/Authentication/BiometricAuthService.swift"; sourceTree = "<group>"; };
-		8D06E5FB755B11598E1105F3 /* VeyraModelContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VeyraModelContainer.swift"; path = "VEYRA/Core/Database/VeyraModelContainer.swift"; sourceTree = "<group>"; };
-		87092F456D372CB6296B55E1 /* NetworkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NetworkClient.swift"; path = "VEYRA/Core/Networking/NetworkClient.swift"; sourceTree = "<group>"; };
-		3EA863ADC6B3968711ED1F96 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationService.swift"; path = "VEYRA/Core/Notifications/NotificationService.swift"; sourceTree = "<group>"; };
-		E01CC13FCB679F978B9100B4 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KeychainStore.swift"; path = "VEYRA/Core/Security/KeychainStore.swift"; sourceTree = "<group>"; };
-		CC0428CD714A19CA02117BEF /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppConfiguration.swift"; path = "VEYRA/Core/Utilities/AppConfiguration.swift"; sourceTree = "<group>"; };
-		C5C0D2FF88826D1D471A6D35 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Formatters.swift"; path = "VEYRA/Core/Utilities/Formatters.swift"; sourceTree = "<group>"; };
-		D34CE42B328F983BB3692740 /* PrivacyLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PrivacyLogger.swift"; path = "VEYRA/Core/Utilities/PrivacyLogger.swift"; sourceTree = "<group>"; };
-		A6D7E6EB0D7A0B7F5DE19E40 /* WidgetSnapshotStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WidgetSnapshotStore.swift"; path = "VEYRA/Core/Utilities/WidgetSnapshotStore.swift"; sourceTree = "<group>"; };
-		927EF959FAB53E7EAD45F1AF /* PreviewDataSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PreviewDataSeeder.swift"; path = "VEYRA/Data/DataSources/PreviewDataSeeder.swift"; sourceTree = "<group>"; };
-		DBFF9E1F1852E6F5C03EBCC9 /* DomainMappers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DomainMappers.swift"; path = "VEYRA/Data/Mappers/DomainMappers.swift"; sourceTree = "<group>"; };
-		F029E9EC664BB4FD6BE51222 /* SwiftDataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SwiftDataModels.swift"; path = "VEYRA/Data/Models/SwiftDataModels.swift"; sourceTree = "<group>"; };
-		650AA6308AF2EBDEF1893D7F /* AIInsightsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AIInsightsRepository.swift"; path = "VEYRA/Data/Repositories/AIInsightsRepository.swift"; sourceTree = "<group>"; };
-		3D53C364AB18B5C55703EF43 /* AuthRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AuthRepository.swift"; path = "VEYRA/Data/Repositories/AuthRepository.swift"; sourceTree = "<group>"; };
-		7699C65B7AE5844CBE479A23 /* SwiftDataFinanceRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SwiftDataFinanceRepository.swift"; path = "VEYRA/Data/Repositories/SwiftDataFinanceRepository.swift"; sourceTree = "<group>"; };
-		A3A350201F3EA8F54F4DBC2A /* VeyraColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VeyraColors.swift"; path = "VEYRA/DesignSystem/Colors/VeyraColors.swift"; sourceTree = "<group>"; };
-		D0F37D1930A692B2907FB865 /* VeyraBrandMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VeyraBrandMark.swift"; path = "VEYRA/DesignSystem/Components/VeyraBrandMark.swift"; sourceTree = "<group>"; };
-		CCA41D717E435C7F3B7869BD /* VeyraComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VeyraComponents.swift"; path = "VEYRA/DesignSystem/Components/VeyraComponents.swift"; sourceTree = "<group>"; };
-		E1AAE1C79DDB44EE7C40A5B6 /* VeyraTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VeyraTheme.swift"; path = "VEYRA/DesignSystem/Theme/VeyraTheme.swift"; sourceTree = "<group>"; };
-		34F351B8AACA385B33C0CEF6 /* VeyraTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VeyraTypography.swift"; path = "VEYRA/DesignSystem/Typography/VeyraTypography.swift"; sourceTree = "<group>"; };
-		27EAD3BDA81EC7236CDC25AA /* AIInsight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AIInsight.swift"; path = "VEYRA/Domain/Entities/AIInsight.swift"; sourceTree = "<group>"; };
-		FAEDA267EBCF4C71396D968A /* Budget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Budget.swift"; path = "VEYRA/Domain/Entities/Budget.swift"; sourceTree = "<group>"; };
-		3D0377021B87B078ADFBA42F /* SavingsGoal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SavingsGoal.swift"; path = "VEYRA/Domain/Entities/SavingsGoal.swift"; sourceTree = "<group>"; };
-		11347B62A6777207D39ACFF0 /* Transaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Transaction.swift"; path = "VEYRA/Domain/Entities/Transaction.swift"; sourceTree = "<group>"; };
-		C8A138A434F83FA981FC817B /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UserProfile.swift"; path = "VEYRA/Domain/Entities/UserProfile.swift"; sourceTree = "<group>"; };
-		85A6CFEE9F2B4717D70FBD6C /* Repositories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Repositories.swift"; path = "VEYRA/Domain/Repositories/Repositories.swift"; sourceTree = "<group>"; };
-		661DBDC83AEA600F9F7D1CA9 /* AnalyticsAndReportUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AnalyticsAndReportUseCase.swift"; path = "VEYRA/Domain/UseCases/AnalyticsAndReportUseCase.swift"; sourceTree = "<group>"; };
-		2FF33D51B2C6B68ADBEEE34D /* BudgetProgressUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BudgetProgressUseCase.swift"; path = "VEYRA/Domain/UseCases/BudgetProgressUseCase.swift"; sourceTree = "<group>"; };
-		C1A583A6E54C677FE69626CF /* DashboardSummaryUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardSummaryUseCase.swift"; path = "VEYRA/Domain/UseCases/DashboardSummaryUseCase.swift"; sourceTree = "<group>"; };
-		3B1C036364B4FC7B59B72269 /* LocalFinancialInsightEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LocalFinancialInsightEngine.swift"; path = "VEYRA/Domain/UseCases/LocalFinancialInsightEngine.swift"; sourceTree = "<group>"; };
-		25A2EEEC47572E2AB0AFBE13 /* AIInsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AIInsightsView.swift"; path = "VEYRA/Features/AIInsights/AIInsightsView.swift"; sourceTree = "<group>"; };
-		357B19D82644E3612DB47E5E /* AIInsightsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AIInsightsViewModel.swift"; path = "VEYRA/Features/AIInsights/AIInsightsViewModel.swift"; sourceTree = "<group>"; };
-		D3355ED851525023D0B7A1BB /* IntelligenceHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "IntelligenceHubView.swift"; path = "VEYRA/Features/AIInsights/IntelligenceHubView.swift"; sourceTree = "<group>"; };
-		243D3DF6322FA2995ADDCFF2 /* AnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AnalyticsView.swift"; path = "VEYRA/Features/Analytics/AnalyticsView.swift"; sourceTree = "<group>"; };
-		462FF12C9392A18E1C7E60C0 /* AnalyticsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AnalyticsViewModel.swift"; path = "VEYRA/Features/Analytics/AnalyticsViewModel.swift"; sourceTree = "<group>"; };
-		C4CF5F59271F6621E71E5984 /* AuthenticationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AuthenticationView.swift"; path = "VEYRA/Features/Authentication/AuthenticationView.swift"; sourceTree = "<group>"; };
-		C68F5B8E2CFA6AA31718736F /* AuthenticationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AuthenticationViewModel.swift"; path = "VEYRA/Features/Authentication/AuthenticationViewModel.swift"; sourceTree = "<group>"; };
-		D6A097424B9BF3224303F835 /* BiometricLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BiometricLockView.swift"; path = "VEYRA/Features/Authentication/BiometricLockView.swift"; sourceTree = "<group>"; };
-		062930FEA369F4140D22E3E3 /* BudgetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BudgetsView.swift"; path = "VEYRA/Features/Budgets/BudgetsView.swift"; sourceTree = "<group>"; };
-		B0B574CB93BFA37D8B9B2AD1 /* BudgetsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BudgetsViewModel.swift"; path = "VEYRA/Features/Budgets/BudgetsViewModel.swift"; sourceTree = "<group>"; };
-		235824824CCADFE24334F25C /* PlanningHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlanningHubView.swift"; path = "VEYRA/Features/Budgets/PlanningHubView.swift"; sourceTree = "<group>"; };
-		B13007583D04C12079F5D16B /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardView.swift"; path = "VEYRA/Features/Dashboard/DashboardView.swift"; sourceTree = "<group>"; };
-		C9C93F6ED67C2A369B7D0A96 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardViewModel.swift"; path = "VEYRA/Features/Dashboard/DashboardViewModel.swift"; sourceTree = "<group>"; };
-		1D6F1B13975DABC7B6A17A4D /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingView.swift"; path = "VEYRA/Features/Onboarding/OnboardingView.swift"; sourceTree = "<group>"; };
-		DF686E9F016C68689ADF2A3C /* ProfileSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProfileSetupView.swift"; path = "VEYRA/Features/Profile/ProfileSetupView.swift"; sourceTree = "<group>"; };
-		2479D90DC471667218EB9A14 /* SavingsGoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SavingsGoalsView.swift"; path = "VEYRA/Features/SavingsGoals/SavingsGoalsView.swift"; sourceTree = "<group>"; };
-		FA036EDA2A50DB974E9D34CE /* SavingsGoalsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SavingsGoalsViewModel.swift"; path = "VEYRA/Features/SavingsGoals/SavingsGoalsViewModel.swift"; sourceTree = "<group>"; };
-		F033EDB9BDC685B14273B4AD /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "VEYRA/Features/Settings/SettingsView.swift"; sourceTree = "<group>"; };
-		314BD39A29AE1F4F18D3D61D /* TransactionEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TransactionEditorView.swift"; path = "VEYRA/Features/Transactions/TransactionEditorView.swift"; sourceTree = "<group>"; };
-		73C5B5442AC07C1018D81FCA /* TransactionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TransactionsView.swift"; path = "VEYRA/Features/Transactions/TransactionsView.swift"; sourceTree = "<group>"; };
-		8064F1573261E6E80BB87399 /* TransactionsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TransactionsViewModel.swift"; path = "VEYRA/Features/Transactions/TransactionsViewModel.swift"; sourceTree = "<group>"; };
+		BE1143399CC0EFDCF55D4E3B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppDelegate.swift"; path = "VEYRA/App/AppDelegate.swift"; sourceTree = "<group>"; };
+		E60FEDBE0373F4077FF72572 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SceneDelegate.swift"; path = "VEYRA/App/SceneDelegate.swift"; sourceTree = "<group>"; };
+		A0992FD61777FA1C32F686B8 /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppConfiguration.swift"; path = "VEYRA/Core/AppConfiguration.swift"; sourceTree = "<group>"; };
+		EE0DE8755B2912F63294EE4B /* NetworkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NetworkClient.swift"; path = "VEYRA/Core/NetworkClient.swift"; sourceTree = "<group>"; };
+		7048E8223E3D7E6C3A92D8B1 /* SecurityServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SecurityServices.swift"; path = "VEYRA/Core/SecurityServices.swift"; sourceTree = "<group>"; };
+		4EAEF9F918C517CC306E8528 /* FinanceRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinanceRepository.swift"; path = "VEYRA/Data/FinanceRepository.swift"; sourceTree = "<group>"; };
+		467A7FB5BE7CA295C6235CEF /* SwiftDataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SwiftDataStore.swift"; path = "VEYRA/Data/SwiftDataStore.swift"; sourceTree = "<group>"; };
+		0A71C7506DC366AF0AA66859 /* VeyraDesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VeyraDesignSystem.swift"; path = "VEYRA/DesignSystem/VeyraDesignSystem.swift"; sourceTree = "<group>"; };
+		79B9A0196E3AD02D03034082 /* FinanceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinanceModels.swift"; path = "VEYRA/Domain/FinanceModels.swift"; sourceTree = "<group>"; };
+		EB18F3CBDF73929DD28E41E1 /* FinanceUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinanceUseCases.swift"; path = "VEYRA/Domain/FinanceUseCases.swift"; sourceTree = "<group>"; };
+		E94294F67B2AB7ECE1EED1DD /* AuthViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AuthViewController.swift"; path = "VEYRA/Screens/AuthViewController.swift"; sourceTree = "<group>"; };
+		B2E39F5ED6E71ECEE9DDEF24 /* BiometricLockViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BiometricLockViewController.swift"; path = "VEYRA/Screens/BiometricLockViewController.swift"; sourceTree = "<group>"; };
+		D9C474D630933D59A345DBF4 /* BudgetsAndGoalsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BudgetsAndGoalsViewController.swift"; path = "VEYRA/Screens/BudgetsAndGoalsViewController.swift"; sourceTree = "<group>"; };
+		8594941A77BE996683B4FE4B /* DashboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardViewController.swift"; path = "VEYRA/Screens/DashboardViewController.swift"; sourceTree = "<group>"; };
+		90D0617237FB0EDBA1AD8286 /* InsightsAndAnalyticsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InsightsAndAnalyticsViewController.swift"; path = "VEYRA/Screens/InsightsAndAnalyticsViewController.swift"; sourceTree = "<group>"; };
+		675E78A1C89D6EA246FDDA97 /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingViewController.swift"; path = "VEYRA/Screens/OnboardingViewController.swift"; sourceTree = "<group>"; };
+		48A975E6866D609B76ACD109 /* ProfileSetupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProfileSetupViewController.swift"; path = "VEYRA/Screens/ProfileSetupViewController.swift"; sourceTree = "<group>"; };
+		1DE6BC5D53DC67EF669A48CA /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsViewController.swift"; path = "VEYRA/Screens/SettingsViewController.swift"; sourceTree = "<group>"; };
+		057A98CA6DED4B7B666CB39F /* TransactionEditorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TransactionEditorViewController.swift"; path = "VEYRA/Screens/TransactionEditorViewController.swift"; sourceTree = "<group>"; };
+		7A323E1F177B93BDCB67F30D /* TransactionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TransactionsViewController.swift"; path = "VEYRA/Screens/TransactionsViewController.swift"; sourceTree = "<group>"; };
 		E492CC6B119C90F79E0A6C86 /* VEYRAWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VEYRAWidgets.swift"; path = "VEYRAWidgets/VEYRAWidgets.swift"; sourceTree = "<group>"; };
 		153C249ACA4DD0B9707D1869 /* SwiftDataRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SwiftDataRepositoryTests.swift"; path = "VEYRATests/IntegrationTests/SwiftDataRepositoryTests.swift"; sourceTree = "<group>"; };
 		49F90702DF662AF77EE576E0 /* FinanceUseCasesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinanceUseCasesTests.swift"; path = "VEYRATests/UnitTests/FinanceUseCasesTests.swift"; sourceTree = "<group>"; };
 		FB24DF7F1A986DF0BA5E0B1A /* TestDoubles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TestDoubles.swift"; path = "VEYRATests/UnitTests/TestDoubles.swift"; sourceTree = "<group>"; };
-		267779C6068564DAC649B9AA /* ViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ViewModelTests.swift"; path = "VEYRATests/UnitTests/ViewModelTests.swift"; sourceTree = "<group>"; };
 		DF8B99E2E7EAFBB61C507901 /* VEYRAUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VEYRAUITests.swift"; path = "VEYRAUITests/VEYRAUITests.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		380048243591F95B4196064C /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		2AB6F919812581591247FE78 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		541F9AFA651788F8A44ED627 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		22FB709C4B35CCBF075E4536 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
+		380048243591F95B4196064C /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		2AB6F919812581591247FE78 /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		541F9AFA651788F8A44ED627 /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		22FB709C4B35CCBF075E4536 /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -256,66 +164,33 @@
 		B06988FFF5A992AFC9E53FE7 /* VEYRA */ = {
 			isa = PBXGroup;
 			children = (
+				5535274918E66760DA9C0A05 /* Main.storyboard */,
+				8D8442AE651CCD2E28F1585A /* LaunchScreen.storyboard */,
 				CC51F7E7539D5600904EE723 /* Assets.xcassets */,
 				8F3A3D660D14A03E5DE7BDB1 /* Localizable.xcstrings */,
 				23567B56A6F28BDBE7AF390D /* PrivacyInfo.xcprivacy */,
 				F1081DE1A2804BF62E52B5ED /* Info.plist */,
 				824384BEFC9A8F5252159922 /* VEYRA.entitlements */,
-				9F8ED94CE8808E5213D3715F /* AppCoordinator.swift */,
-				E9FEC9FD8128100C00E2BD9A /* AppEnvironment.swift */,
-				DEA8FE7EF2E44B41F9C5A171 /* MainTabShellView.swift */,
-				C96BCBDE178140BBC1961C39 /* VEYRAApp.swift */,
-				5DBACBBB5A01526703E8CBE5 /* BiometricAuthService.swift */,
-				8D06E5FB755B11598E1105F3 /* VeyraModelContainer.swift */,
-				87092F456D372CB6296B55E1 /* NetworkClient.swift */,
-				3EA863ADC6B3968711ED1F96 /* NotificationService.swift */,
-				E01CC13FCB679F978B9100B4 /* KeychainStore.swift */,
-				CC0428CD714A19CA02117BEF /* AppConfiguration.swift */,
-				C5C0D2FF88826D1D471A6D35 /* Formatters.swift */,
-				D34CE42B328F983BB3692740 /* PrivacyLogger.swift */,
-				A6D7E6EB0D7A0B7F5DE19E40 /* WidgetSnapshotStore.swift */,
-				927EF959FAB53E7EAD45F1AF /* PreviewDataSeeder.swift */,
-				DBFF9E1F1852E6F5C03EBCC9 /* DomainMappers.swift */,
-				F029E9EC664BB4FD6BE51222 /* SwiftDataModels.swift */,
-				650AA6308AF2EBDEF1893D7F /* AIInsightsRepository.swift */,
-				3D53C364AB18B5C55703EF43 /* AuthRepository.swift */,
-				7699C65B7AE5844CBE479A23 /* SwiftDataFinanceRepository.swift */,
-				A3A350201F3EA8F54F4DBC2A /* VeyraColors.swift */,
-				D0F37D1930A692B2907FB865 /* VeyraBrandMark.swift */,
-				CCA41D717E435C7F3B7869BD /* VeyraComponents.swift */,
-				E1AAE1C79DDB44EE7C40A5B6 /* VeyraTheme.swift */,
-				34F351B8AACA385B33C0CEF6 /* VeyraTypography.swift */,
-				27EAD3BDA81EC7236CDC25AA /* AIInsight.swift */,
-				FAEDA267EBCF4C71396D968A /* Budget.swift */,
-				3D0377021B87B078ADFBA42F /* SavingsGoal.swift */,
-				11347B62A6777207D39ACFF0 /* Transaction.swift */,
-				C8A138A434F83FA981FC817B /* UserProfile.swift */,
-				85A6CFEE9F2B4717D70FBD6C /* Repositories.swift */,
-				661DBDC83AEA600F9F7D1CA9 /* AnalyticsAndReportUseCase.swift */,
-				2FF33D51B2C6B68ADBEEE34D /* BudgetProgressUseCase.swift */,
-				C1A583A6E54C677FE69626CF /* DashboardSummaryUseCase.swift */,
-				3B1C036364B4FC7B59B72269 /* LocalFinancialInsightEngine.swift */,
-				25A2EEEC47572E2AB0AFBE13 /* AIInsightsView.swift */,
-				357B19D82644E3612DB47E5E /* AIInsightsViewModel.swift */,
-				D3355ED851525023D0B7A1BB /* IntelligenceHubView.swift */,
-				243D3DF6322FA2995ADDCFF2 /* AnalyticsView.swift */,
-				462FF12C9392A18E1C7E60C0 /* AnalyticsViewModel.swift */,
-				C4CF5F59271F6621E71E5984 /* AuthenticationView.swift */,
-				C68F5B8E2CFA6AA31718736F /* AuthenticationViewModel.swift */,
-				D6A097424B9BF3224303F835 /* BiometricLockView.swift */,
-				062930FEA369F4140D22E3E3 /* BudgetsView.swift */,
-				B0B574CB93BFA37D8B9B2AD1 /* BudgetsViewModel.swift */,
-				235824824CCADFE24334F25C /* PlanningHubView.swift */,
-				B13007583D04C12079F5D16B /* DashboardView.swift */,
-				C9C93F6ED67C2A369B7D0A96 /* DashboardViewModel.swift */,
-				1D6F1B13975DABC7B6A17A4D /* OnboardingView.swift */,
-				DF686E9F016C68689ADF2A3C /* ProfileSetupView.swift */,
-				2479D90DC471667218EB9A14 /* SavingsGoalsView.swift */,
-				FA036EDA2A50DB974E9D34CE /* SavingsGoalsViewModel.swift */,
-				F033EDB9BDC685B14273B4AD /* SettingsView.swift */,
-				314BD39A29AE1F4F18D3D61D /* TransactionEditorView.swift */,
-				73C5B5442AC07C1018D81FCA /* TransactionsView.swift */,
-				8064F1573261E6E80BB87399 /* TransactionsViewModel.swift */,
+				BE1143399CC0EFDCF55D4E3B /* AppDelegate.swift */,
+				E60FEDBE0373F4077FF72572 /* SceneDelegate.swift */,
+				A0992FD61777FA1C32F686B8 /* AppConfiguration.swift */,
+				EE0DE8755B2912F63294EE4B /* NetworkClient.swift */,
+				7048E8223E3D7E6C3A92D8B1 /* SecurityServices.swift */,
+				4EAEF9F918C517CC306E8528 /* FinanceRepository.swift */,
+				467A7FB5BE7CA295C6235CEF /* SwiftDataStore.swift */,
+				0A71C7506DC366AF0AA66859 /* VeyraDesignSystem.swift */,
+				79B9A0196E3AD02D03034082 /* FinanceModels.swift */,
+				EB18F3CBDF73929DD28E41E1 /* FinanceUseCases.swift */,
+				E94294F67B2AB7ECE1EED1DD /* AuthViewController.swift */,
+				B2E39F5ED6E71ECEE9DDEF24 /* BiometricLockViewController.swift */,
+				D9C474D630933D59A345DBF4 /* BudgetsAndGoalsViewController.swift */,
+				8594941A77BE996683B4FE4B /* DashboardViewController.swift */,
+				90D0617237FB0EDBA1AD8286 /* InsightsAndAnalyticsViewController.swift */,
+				675E78A1C89D6EA246FDDA97 /* OnboardingViewController.swift */,
+				48A975E6866D609B76ACD109 /* ProfileSetupViewController.swift */,
+				1DE6BC5D53DC67EF669A48CA /* SettingsViewController.swift */,
+				057A98CA6DED4B7B666CB39F /* TransactionEditorViewController.swift */,
+				7A323E1F177B93BDCB67F30D /* TransactionsViewController.swift */,
 			);
 			name = VEYRA;
 			sourceTree = "<group>";
@@ -336,7 +211,6 @@
 				153C249ACA4DD0B9707D1869 /* SwiftDataRepositoryTests.swift */,
 				49F90702DF662AF77EE576E0 /* FinanceUseCasesTests.swift */,
 				FB24DF7F1A986DF0BA5E0B1A /* TestDoubles.swift */,
-				267779C6068564DAC649B9AA /* ViewModelTests.swift */,
 			);
 			name = VEYRATests;
 			sourceTree = "<group>";
@@ -354,74 +228,51 @@
 /* Begin PBXNativeTarget section */
 		062F70A2D8793AB2EE24B087 /* VEYRA */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 18A3E2CFEAD722F21D76B10F /* Build configuration list for PBXNativeTarget "VEYRA" */;
+			buildConfigurationList = 18A3E2CFEAD722F21D76B10F;
 			buildPhases = (
-				090333A54A5CA453C1FED2FE /* Sources */,
-				380048243591F95B4196064C /* Frameworks */,
-				24B2E88EC764B08EA4F5643B /* Resources */,
-				13CF0090393CD8D116C3A008 /* Embed Foundation Extensions */,
+				090333A54A5CA453C1FED2FE,
+				380048243591F95B4196064C,
+				24B2E88EC764B08EA4F5643B,
+				13CF0090393CD8D116C3A008,
 			);
-			buildRules = (
-			);
-			dependencies = (
-				F702D0076AD80EF70B907DC7 /* PBXTargetDependency */,
-			);
+			buildRules = ();
+			dependencies = (F702D0076AD80EF70B907DC7);
 			name = VEYRA;
 			productName = VEYRA;
-			productReference = E395B25B5FF3CD2F753D0C37 /* VEYRA.app */;
+			productReference = E395B25B5FF3CD2F753D0C37;
 			productType = "com.apple.product-type.application";
 		};
 		C2F09DBB68C6704B4F5AE7AC /* VEYRAWidgets */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 05B623B789204731BCC864D5 /* Build configuration list for PBXNativeTarget "VEYRAWidgets" */;
-			buildPhases = (
-				D08B40077E55DAB7A3DE6F1D /* Sources */,
-				2AB6F919812581591247FE78 /* Frameworks */,
-				E4A52BB9FEFD1F8037B630F4 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
+			buildConfigurationList = 05B623B789204731BCC864D5;
+			buildPhases = (D08B40077E55DAB7A3DE6F1D, 2AB6F919812581591247FE78, E4A52BB9FEFD1F8037B630F4);
+			buildRules = ();
+			dependencies = ();
 			name = VEYRAWidgets;
 			productName = VEYRAWidgets;
-			productReference = 08B872E88DE7C1B4E3D207E4 /* VEYRAWidgets.appex */;
+			productReference = 08B872E88DE7C1B4E3D207E4;
 			productType = "com.apple.product-type.app-extension";
 		};
 		CB038F155BF49D0AE9B4548B /* VEYRATests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8DF8BC7A7C6A079B20C3AE95 /* Build configuration list for PBXNativeTarget "VEYRATests" */;
-			buildPhases = (
-				671FA46FE28AEDF81DA097A6 /* Sources */,
-				541F9AFA651788F8A44ED627 /* Frameworks */,
-				E1A58A1FF46128EE4386B3A7 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				2D446729F2C721CC74D58249 /* PBXTargetDependency */,
-			);
+			buildConfigurationList = 8DF8BC7A7C6A079B20C3AE95;
+			buildPhases = (671FA46FE28AEDF81DA097A6, 541F9AFA651788F8A44ED627, E1A58A1FF46128EE4386B3A7);
+			buildRules = ();
+			dependencies = (2D446729F2C721CC74D58249);
 			name = VEYRATests;
 			productName = VEYRATests;
-			productReference = D95D24F9632DD3EF13806769 /* VEYRATests.xctest */;
+			productReference = D95D24F9632DD3EF13806769;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		5F67EEC1F68832B9FB3392FE /* VEYRAUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F99C2F140884ABF7D92E153C /* Build configuration list for PBXNativeTarget "VEYRAUITests" */;
-			buildPhases = (
-				E9AD675FDDB46C618202CD33 /* Sources */,
-				22FB709C4B35CCBF075E4536 /* Frameworks */,
-				925A85A610B7965DCBF81083 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				9ABBCC9BBA3FBCA615B12D11 /* PBXTargetDependency */,
-			);
+			buildConfigurationList = F99C2F140884ABF7D92E153C;
+			buildPhases = (E9AD675FDDB46C618202CD33, 22FB709C4B35CCBF075E4536, 925A85A610B7965DCBF81083);
+			buildRules = ();
+			dependencies = (9ABBCC9BBA3FBCA615B12D11);
 			name = VEYRAUITests;
 			productName = VEYRAUITests;
-			productReference = 49934D21E82935781A081207 /* VEYRAUITests.xctest */;
+			productReference = 49934D21E82935781A081207;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -435,40 +286,22 @@
 				LastUpgradeCheck = 1600;
 				ORGANIZATIONNAME = Ranjithkumar;
 				TargetAttributes = {
-					062F70A2D8793AB2EE24B087 = {
-						CreatedOnToolsVersion = 16.0;
-					};
-					C2F09DBB68C6704B4F5AE7AC = {
-						CreatedOnToolsVersion = 16.0;
-					};
-					CB038F155BF49D0AE9B4548B = {
-						CreatedOnToolsVersion = 16.0;
-						TestTargetID = 062F70A2D8793AB2EE24B087;
-					};
-					5F67EEC1F68832B9FB3392FE = {
-						CreatedOnToolsVersion = 16.0;
-						TestTargetID = 062F70A2D8793AB2EE24B087;
-					};
+					062F70A2D8793AB2EE24B087 = { CreatedOnToolsVersion = 16.0; };
+					C2F09DBB68C6704B4F5AE7AC = { CreatedOnToolsVersion = 16.0; };
+					CB038F155BF49D0AE9B4548B = { CreatedOnToolsVersion = 16.0; TestTargetID = 062F70A2D8793AB2EE24B087; };
+					5F67EEC1F68832B9FB3392FE = { CreatedOnToolsVersion = 16.0; TestTargetID = 062F70A2D8793AB2EE24B087; };
 				};
 			};
-			buildConfigurationList = 69E6DDBCAE8EF270CDBEDD7F /* Build configuration list for PBXProject "VEYRA" */;
+			buildConfigurationList = 69E6DDBCAE8EF270CDBEDD7F;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
-			knownRegions = (
-				en,
-				Base,
-			);
+			knownRegions = (en, Base);
 			mainGroup = 67BF722FCD8E0345DF1A1D43;
-			productRefGroup = 10862B6E6C8DADB255F14389 /* Products */;
+			productRefGroup = 10862B6E6C8DADB255F14389;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (
-				062F70A2D8793AB2EE24B087 /* VEYRA */,
-				C2F09DBB68C6704B4F5AE7AC /* VEYRAWidgets */,
-				CB038F155BF49D0AE9B4548B /* VEYRATests */,
-				5F67EEC1F68832B9FB3392FE /* VEYRAUITests */,
-			);
+			targets = (062F70A2D8793AB2EE24B087, C2F09DBB68C6704B4F5AE7AC, CB038F155BF49D0AE9B4548B, 5F67EEC1F68832B9FB3392FE);
 		};
 /* End PBXProject section */
 
@@ -477,99 +310,48 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8459C2DA6CF1709E3798AC6E /* Main.storyboard in Resources */,
+				503961897D60AF32034B2677 /* LaunchScreen.storyboard in Resources */,
 				D7B20D9B19A578525C2933CD /* Assets.xcassets in Resources */,
 				77587BD33A4F82ABFBF719D2 /* Localizable.xcstrings in Resources */,
 				7A9FDF16892970CA22E7F9DB /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E4A52BB9FEFD1F8037B630F4 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		E1A58A1FF46128EE4386B3A7 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		925A85A610B7965DCBF81083 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
+		E4A52BB9FEFD1F8037B630F4 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		E1A58A1FF46128EE4386B3A7 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		925A85A610B7965DCBF81083 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		090333A54A5CA453C1FED2FE /* Sources */ = {
+		090333A54A5CA453C1FED2FE = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A4D6A33601632FAFEF03132B /* AppCoordinator.swift in Sources */,
-				5D4F70178F55ED8B266E5B83 /* AppEnvironment.swift in Sources */,
-				1BA8A52DE38C42542E11CA89 /* MainTabShellView.swift in Sources */,
-				FF6B3BD1258963306ED04875 /* VEYRAApp.swift in Sources */,
-				367F5D227134C818F159FC28 /* BiometricAuthService.swift in Sources */,
-				E3BC5FE9BED34DFA91E3E56D /* VeyraModelContainer.swift in Sources */,
-				200B13D09F127C6DDF85B27E /* NetworkClient.swift in Sources */,
-				E14DDB49DD099A3889156590 /* NotificationService.swift in Sources */,
-				D97CBC7A16C6D78828CBAAD1 /* KeychainStore.swift in Sources */,
-				973A038E8DF086B24D1D6C01 /* AppConfiguration.swift in Sources */,
-				9598A27952FA8BBC70E4978F /* Formatters.swift in Sources */,
-				7972E3401D4CEB58D1C92DB0 /* PrivacyLogger.swift in Sources */,
-				985D1AA8A105A9B65041232B /* WidgetSnapshotStore.swift in Sources */,
-				F267AC83BF10A1319D270E82 /* PreviewDataSeeder.swift in Sources */,
-				498F66FBBD64CA29676AC72B /* DomainMappers.swift in Sources */,
-				EE03BA79E59F581026798C4C /* SwiftDataModels.swift in Sources */,
-				6DBB74EC352823E832811EB7 /* AIInsightsRepository.swift in Sources */,
-				ED99D7FDF7256FD8BEDC556F /* AuthRepository.swift in Sources */,
-				B4C432EA9E7E951E310AF6AA /* SwiftDataFinanceRepository.swift in Sources */,
-				51E20078EB6586D72E3465A6 /* VeyraColors.swift in Sources */,
-				CB52506B091623CAEAF4FEFC /* VeyraBrandMark.swift in Sources */,
-				51A7C55C391A20F4589558D0 /* VeyraComponents.swift in Sources */,
-				B6BB6A41DF71B239A92D881B /* VeyraTheme.swift in Sources */,
-				D98CE917B2B89F39FBD3B845 /* VeyraTypography.swift in Sources */,
-				9DECBD00A7DD564BA2830813 /* AIInsight.swift in Sources */,
-				C0C7AECE7CB9563131B6E065 /* Budget.swift in Sources */,
-				EEA43DCE85CE9E7D2AEE35F0 /* SavingsGoal.swift in Sources */,
-				49834C5DCF311D9CD486EC01 /* Transaction.swift in Sources */,
-				178868F18196A243F483F5C8 /* UserProfile.swift in Sources */,
-				4F0C7CEF72D6A8F84F36ED9F /* Repositories.swift in Sources */,
-				1A2E1DC547EC26EE658E0612 /* AnalyticsAndReportUseCase.swift in Sources */,
-				68E24BA436E95E5A912C3053 /* BudgetProgressUseCase.swift in Sources */,
-				DF7D55B86B86ABCE1EFD457A /* DashboardSummaryUseCase.swift in Sources */,
-				A2C59728E6E6DC6257A53BE0 /* LocalFinancialInsightEngine.swift in Sources */,
-				08F8E195F5F8FAC2325809C1 /* AIInsightsView.swift in Sources */,
-				CB088283934A01C3A53F6FCA /* AIInsightsViewModel.swift in Sources */,
-				0964BDF8D3FFD40C359CD913 /* IntelligenceHubView.swift in Sources */,
-				3EAAD0D4624E9868ADB7BACA /* AnalyticsView.swift in Sources */,
-				6B9E5F6C1CE9BF1B1E64998E /* AnalyticsViewModel.swift in Sources */,
-				5A6201B3379C02623BF9DDD4 /* AuthenticationView.swift in Sources */,
-				6EC1EC6BA536A893C5D5EF4C /* AuthenticationViewModel.swift in Sources */,
-				154AD368A6447205440EF39B /* BiometricLockView.swift in Sources */,
-				A4ECBA8C77C901BBD76A9BC4 /* BudgetsView.swift in Sources */,
-				B75B240ABE3FF42CD905DEE0 /* BudgetsViewModel.swift in Sources */,
-				A61A390FCD60C173783F4C76 /* PlanningHubView.swift in Sources */,
-				868FE4025DB50852D1666D81 /* DashboardView.swift in Sources */,
-				FB38DB74A9F43BC4587FB368 /* DashboardViewModel.swift in Sources */,
-				EBBE166EEE93DB6153DF576E /* OnboardingView.swift in Sources */,
-				75E85B0A0411CC8C24FCC703 /* ProfileSetupView.swift in Sources */,
-				3F1493974311F1A53C28C46C /* SavingsGoalsView.swift in Sources */,
-				8D07C0DFD89B80675FC8AAF3 /* SavingsGoalsViewModel.swift in Sources */,
-				22BFBDB7B6E93961D45B33FF /* SettingsView.swift in Sources */,
-				4AF2A792840B9A83D510F323 /* TransactionEditorView.swift in Sources */,
-				419044F18E2BD9F5FDBBC97F /* TransactionsView.swift in Sources */,
-				251319B87CFF9F16A8069A01 /* TransactionsViewModel.swift in Sources */,
+				07FA468B9DA0392663A2CB4A /* AppDelegate.swift in Sources */,
+				0F5FDEE0A2B6E401A7060344 /* SceneDelegate.swift in Sources */,
+				90F6A67229C36C5EAD0CFCFF /* AppConfiguration.swift in Sources */,
+				54D1776769508B746F88DBC7 /* NetworkClient.swift in Sources */,
+				C1B8750464F1548FAD0641D1 /* SecurityServices.swift in Sources */,
+				3B4FB9C70DB7FBB3F6154F19 /* FinanceRepository.swift in Sources */,
+				D142C465F1F716FDCD06ABB0 /* SwiftDataStore.swift in Sources */,
+				9DF5243FAB051DFA5396F164 /* VeyraDesignSystem.swift in Sources */,
+				C7152F6BE87C244B14444A52 /* FinanceModels.swift in Sources */,
+				2302E9DD76A7177EF38A1D22 /* FinanceUseCases.swift in Sources */,
+				DABF1FF7992091A19908CCAD /* AuthViewController.swift in Sources */,
+				3DD44D1E6F5337E3F08E2297 /* BiometricLockViewController.swift in Sources */,
+				CC942002D8F2FCB3D3DF7942 /* BudgetsAndGoalsViewController.swift in Sources */,
+				83AE27B640AC5D90DE6F5FF9 /* DashboardViewController.swift in Sources */,
+				87CC3F6067835DCBEC415B36 /* InsightsAndAnalyticsViewController.swift in Sources */,
+				8C723AE4DE756861E0A110C6 /* OnboardingViewController.swift in Sources */,
+				220EC1C084E226DBED3B0440 /* ProfileSetupViewController.swift in Sources */,
+				5A042C599DEFCE712101C411 /* SettingsViewController.swift in Sources */,
+				AEAA44DF8ABFAE233C1F5FAA /* TransactionEditorViewController.swift in Sources */,
+				90AC39EF72DA19ADBCE9C131 /* TransactionsViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D08B40077E55DAB7A3DE6F1D /* Sources */ = {
+		D08B40077E55DAB7A3DE6F1D = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -577,18 +359,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		671FA46FE28AEDF81DA097A6 /* Sources */ = {
+		671FA46FE28AEDF81DA097A6 = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				2E17231FE4BC0C263F6207A4 /* SwiftDataRepositoryTests.swift in Sources */,
 				44D534196E74F30E9390C4F5 /* FinanceUseCasesTests.swift in Sources */,
 				C74D017F5293652DEEF60BA0 /* TestDoubles.swift in Sources */,
-				9F8740C68BE7535411F6F5C9 /* ViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E9AD675FDDB46C618202CD33 /* Sources */ = {
+		E9AD675FDDB46C618202CD33 = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -599,219 +380,117 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		F702D0076AD80EF70B907DC7 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = C2F09DBB68C6704B4F5AE7AC /* VEYRAWidgets */;
-			targetProxy = CD9F7135B0A79A4AC6F99A0E /* PBXContainerItemProxy */;
-		};
-		2D446729F2C721CC74D58249 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 062F70A2D8793AB2EE24B087 /* VEYRA */;
-			targetProxy = 0D9ED9C9DA088D1A8085B2FB /* PBXContainerItemProxy */;
-		};
-		9ABBCC9BBA3FBCA615B12D11 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 062F70A2D8793AB2EE24B087 /* VEYRA */;
-			targetProxy = 0E6AF22D470E4138B82B1A12 /* PBXContainerItemProxy */;
-		};
+		F702D0076AD80EF70B907DC7 = { isa = PBXTargetDependency; target = C2F09DBB68C6704B4F5AE7AC; targetProxy = CD9F7135B0A79A4AC6F99A0E; };
+		2D446729F2C721CC74D58249 = { isa = PBXTargetDependency; target = 062F70A2D8793AB2EE24B087; targetProxy = 0D9ED9C9DA088D1A8085B2FB; };
+		9ABBCC9BBA3FBCA615B12D11 = { isa = PBXTargetDependency; target = 062F70A2D8793AB2EE24B087; targetProxy = 0E6AF22D470E4138B82B1A12; };
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		EDA1BAD57E5BA3843D597C9C /* Debug */ = {
+		EDA1BAD57E5BA3843D597C9C = {
 			isa = PBXBuildConfiguration;
-			baseConfigurationReference = 5B0DE17EF04AAD01BF942529 /* Development.xcconfig */;
+			baseConfigurationReference = 5B0DE17EF04AAD01BF942529;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_TESTABILITY = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
-				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
+				ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 1.0.0; ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos; SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
-		31D2DD71C6DBD0589AB4C4A0 /* Release */ = {
+		31D2DD71C6DBD0589AB4C4A0 = {
 			isa = PBXBuildConfiguration;
-			baseConfigurationReference = CE84AE361D1417C2E876D210 /* Production.xcconfig */;
+			baseConfigurationReference = CE84AE361D1417C2E876D210;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
-				SDKROOT = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_VERSION = 5.0;
+				ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 1.0.0;
+				SDKROOT = iphoneos; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
-		1646D0CEC18D2CF31A857A39 /* Debug */ = {
+		1646D0CEC18D2CF31A857A39 = {
 			isa = PBXBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = VEYRA/Resources/VEYRA.entitlements;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = VEYRA/Resources/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(VEYRA_BUNDLE_ID)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = VEYRA/Resources/VEYRA.entitlements; GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VEYRA/Resources/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = "$(VEYRA_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		EC39103BE9748F93581DE9D7 /* Release */ = {
+		EC39103BE9748F93581DE9D7 = {
 			isa = PBXBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = VEYRA/Resources/VEYRA.entitlements;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = VEYRA/Resources/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(VEYRA_BUNDLE_ID)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = VEYRA/Resources/VEYRA.entitlements; GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VEYRA/Resources/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = "$(VEYRA_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
-		B2BE1C828B8251A7185EB78B /* Debug */ = {
+		B2BE1C828B8251A7185EB78B = {
 			isa = PBXBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = VEYRAWidgets/VEYRAWidgets.entitlements;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = VEYRAWidgets/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(VEYRA_WIDGET_BUNDLE_ID)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_ENTITLEMENTS = VEYRAWidgets/VEYRAWidgets.entitlements; GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VEYRAWidgets/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = "$(VEYRA_WIDGET_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
 			};
 			name = Debug;
 		};
-		E447AA7813EF8AB96245770E /* Release */ = {
+		E447AA7813EF8AB96245770E = {
 			isa = PBXBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = VEYRAWidgets/VEYRAWidgets.entitlements;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = VEYRAWidgets/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(VEYRA_WIDGET_BUNDLE_ID)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_ENTITLEMENTS = VEYRAWidgets/VEYRAWidgets.entitlements; GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VEYRAWidgets/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = "$(VEYRA_WIDGET_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
 			};
 			name = Release;
 		};
-		9B35C64BBE9762B9A3D5FCAE /* Debug */ = {
+		9B35C64BBE9762B9A3D5FCAE = {
 			isa = PBXBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.ranjithkumar.veyra.tests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				BUNDLE_LOADER = "$(TEST_HOST)"; GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.ranjithkumar.veyra.tests"; PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VEYRA.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/VEYRA";
 			};
 			name = Debug;
 		};
-		7AEB9D9378C3DDC0B8763365 /* Release */ = {
+		7AEB9D9378C3DDC0B8763365 = {
 			isa = PBXBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.ranjithkumar.veyra.tests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				BUNDLE_LOADER = "$(TEST_HOST)"; GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.ranjithkumar.veyra.tests"; PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VEYRA.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/VEYRA";
 			};
 			name = Release;
 		};
-		03CA984ABD755DE725650099 /* Debug */ = {
+		03CA984ABD755DE725650099 = {
 			isa = PBXBuildConfiguration;
 			buildSettings = {
-				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.ranjithkumar.veyra.uitests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_TARGET_NAME = VEYRA;
+				GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = "com.ranjithkumar.veyra.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)"; TEST_TARGET_NAME = VEYRA;
 			};
 			name = Debug;
 		};
-		99C98F63842A45B38670A1B5 /* Release */ = {
+		99C98F63842A45B38670A1B5 = {
 			isa = PBXBuildConfiguration;
 			buildSettings = {
-				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.ranjithkumar.veyra.uitests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_TARGET_NAME = VEYRA;
+				GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = "com.ranjithkumar.veyra.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)"; TEST_TARGET_NAME = VEYRA;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		69E6DDBCAE8EF270CDBEDD7F /* Build configuration list for PBXProject "VEYRA" */ = {
-			isa = PBXConfigurationList;
-			buildConfigurations = (
-				EDA1BAD57E5BA3843D597C9C /* Debug */,
-				31D2DD71C6DBD0589AB4C4A0 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		18A3E2CFEAD722F21D76B10F /* Build configuration list for PBXNativeTarget "VEYRA" */ = {
-			isa = PBXConfigurationList;
-			buildConfigurations = (
-				1646D0CEC18D2CF31A857A39 /* Debug */,
-				EC39103BE9748F93581DE9D7 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		05B623B789204731BCC864D5 /* Build configuration list for PBXNativeTarget "VEYRAWidgets" */ = {
-			isa = PBXConfigurationList;
-			buildConfigurations = (
-				B2BE1C828B8251A7185EB78B /* Debug */,
-				E447AA7813EF8AB96245770E /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		8DF8BC7A7C6A079B20C3AE95 /* Build configuration list for PBXNativeTarget "VEYRATests" */ = {
-			isa = PBXConfigurationList;
-			buildConfigurations = (
-				9B35C64BBE9762B9A3D5FCAE /* Debug */,
-				7AEB9D9378C3DDC0B8763365 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		F99C2F140884ABF7D92E153C /* Build configuration list for PBXNativeTarget "VEYRAUITests" */ = {
-			isa = PBXConfigurationList;
-			buildConfigurations = (
-				03CA984ABD755DE725650099 /* Debug */,
-				99C98F63842A45B38670A1B5 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
+		69E6DDBCAE8EF270CDBEDD7F = { isa = PBXConfigurationList; buildConfigurations = (EDA1BAD57E5BA3843D597C9C, 31D2DD71C6DBD0589AB4C4A0); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		18A3E2CFEAD722F21D76B10F = { isa = PBXConfigurationList; buildConfigurations = (1646D0CEC18D2CF31A857A39, EC39103BE9748F93581DE9D7); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		05B623B789204731BCC864D5 = { isa = PBXConfigurationList; buildConfigurations = (B2BE1C828B8251A7185EB78B, E447AA7813EF8AB96245770E); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		8DF8BC7A7C6A079B20C3AE95 = { isa = PBXConfigurationList; buildConfigurations = (9B35C64BBE9762B9A3D5FCAE, 7AEB9D9378C3DDC0B8763365); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F99C2F140884ABF7D92E153C = { isa = PBXConfigurationList; buildConfigurations = (03CA984ABD755DE725650099, 99C98F63842A45B38670A1B5); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* End XCConfigurationList section */
 	};
-	rootObject = 112A3020966899952A1F9630 /* Project object */;
+	rootObject = 112A3020966899952A1F9630;
 }
