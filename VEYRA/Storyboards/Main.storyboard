@@ -118,10 +118,22 @@
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-STK">
                                 <rect key="frame" x="20" y="90" width="353" height="390"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="VEYRA" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-HDR">
-                                        <rect key="frame" x="0.0" y="0.0" width="353" height="32"/>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
-                                    </label>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-HDR-ROW">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="48"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="BrandLogo" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-LOGO">
+                                                <rect key="frame" x="0.0" y="0.0" width="48" height="48"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="48" id="AUTH-LW"/>
+                                                    <constraint firstAttribute="height" constant="48" id="AUTH-LH"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="VEYRA" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-HDR">
+                                                <rect key="frame" x="60" y="8" width="293" height="32"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
                                     <segmentedControl opaque="NO" contentMode="scaleToFill" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="AUTH-SEG">
                                         <rect key="frame" x="0.0" y="46" width="353" height="32"/>
                                         <accessibility key="accessibilityConfiguration" identifier="auth.mode_picker"/>
@@ -188,6 +200,7 @@
                         <outlet property="emailField" destination="AUTH-EMAIL" id="OUT-AUTH-EMAIL"/>
                         <outlet property="forgotPasswordButton" destination="AUTH-FORGOT" id="OUT-AUTH-FORGOT"/>
                         <outlet property="fullNameField" destination="AUTH-NAME" id="OUT-AUTH-NAME"/>
+                        <outlet property="logoImageView" destination="AUTH-LOGO" id="OUT-AUTH-LOGO"/>
                         <outlet property="modeSegmentedControl" destination="AUTH-SEG" id="OUT-AUTH-SEG"/>
                         <outlet property="passwordField" destination="AUTH-PASS" id="OUT-AUTH-PASS"/>
                         <outlet property="statusLabel" destination="AUTH-MSG" id="OUT-AUTH-MSG"/>
@@ -411,10 +424,22 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Welcome back" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-GREET">
-                                <rect key="frame" x="16" y="110" width="361" height="22"/>
-                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
-                            </label>
+                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-HDR-ROW">
+                                <rect key="frame" x="16" y="106" width="361" height="36"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="BrandLogo" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-LOGO">
+                                        <rect key="frame" x="0.0" y="0.0" width="36" height="36"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="36" id="DASH-LW"/>
+                                            <constraint firstAttribute="height" constant="36" id="DASH-LH"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Welcome back" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-GREET">
+                                        <rect key="frame" x="46" y="7" width="315" height="22"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-HERO">
                                 <rect key="frame" x="16" y="140" width="361" height="140"/>
                                 <subviews>
@@ -521,10 +546,10 @@
                         <viewLayoutGuide key="safeArea" id="DASH-SAFE"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="DASH-GREET" firstAttribute="top" secondItem="DASH-SAFE" secondAttribute="top" constant="8" id="DG-T"/>
-                            <constraint firstItem="DASH-GREET" firstAttribute="leading" secondItem="DASH-SAFE" secondAttribute="leading" constant="16" id="DG-L"/>
-                            <constraint firstItem="DASH-SAFE" firstAttribute="trailing" secondItem="DASH-GREET" secondAttribute="trailing" constant="16" id="DG-R"/>
-                            <constraint firstItem="DASH-HERO" firstAttribute="top" secondItem="DASH-GREET" secondAttribute="bottom" constant="8" id="DHE-T"/>
+                            <constraint firstItem="DASH-HDR-ROW" firstAttribute="top" secondItem="DASH-SAFE" secondAttribute="top" constant="8" id="DG-T"/>
+                            <constraint firstItem="DASH-HDR-ROW" firstAttribute="leading" secondItem="DASH-SAFE" secondAttribute="leading" constant="16" id="DG-L"/>
+                            <constraint firstItem="DASH-SAFE" firstAttribute="trailing" secondItem="DASH-HDR-ROW" secondAttribute="trailing" constant="16" id="DG-R"/>
+                            <constraint firstItem="DASH-HERO" firstAttribute="top" secondItem="DASH-HDR-ROW" secondAttribute="bottom" constant="8" id="DHE-T"/>
                             <constraint firstItem="DASH-HERO" firstAttribute="leading" secondItem="DASH-SAFE" secondAttribute="leading" constant="16" id="DHE-L"/>
                             <constraint firstItem="DASH-SAFE" firstAttribute="trailing" secondItem="DASH-HERO" secondAttribute="trailing" constant="16" id="DHE-R"/>
                             <constraint firstItem="DASH-QA" firstAttribute="top" secondItem="DASH-HERO" secondAttribute="bottom" constant="10" id="DQ-T"/>
@@ -567,6 +592,7 @@
                         <outlet property="incomeLabel" destination="DASH-INC" id="OUT-D-IN"/>
                         <outlet property="insightCardView" destination="DASH-INS-BOX" id="OUT-D-IB"/>
                         <outlet property="insightLabel" destination="DASH-INS-L" id="OUT-D-IL"/>
+                        <outlet property="logoImageView" destination="DASH-LOGO" id="OUT-D-LOGO"/>
                         <outlet property="recentTableView" destination="DASH-TBL" id="OUT-D-TB"/>
                         <outlet property="savingsLabel" destination="DASH-SAV" id="OUT-D-SV"/>
                     </connections>

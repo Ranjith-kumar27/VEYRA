@@ -18,6 +18,31 @@ public final class SettingsViewController: UIViewController, UITableViewDataSour
         view.backgroundColor = VeyraColors.backgroundPrimary
         tableView.dataSource = self
         tableView.delegate = self
+        configureBrandHeader()
+    }
+
+    private func configureBrandHeader() {
+        let header = UIView(frame: CGRect(x: 0, y: 0, width: 320, height: 76))
+        let logo = UIImageView(image: UIImage(named: "BrandLogo"))
+        logo.frame = CGRect(x: 20, y: 14, width: 48, height: 48)
+        logo.contentMode = .scaleAspectFit
+        logo.layer.cornerRadius = 12
+        logo.clipsToBounds = true
+
+        let title = UILabel(frame: CGRect(x: 80, y: 16, width: 220, height: 22))
+        title.text = "VEYRA"
+        title.font = .systemFont(ofSize: 18, weight: .bold)
+        title.textColor = VeyraColors.textPrimary
+
+        let subtitle = UILabel(frame: CGRect(x: 80, y: 38, width: 220, height: 18))
+        subtitle.text = "Your Money. Your Future."
+        subtitle.font = .systemFont(ofSize: 13, weight: .medium)
+        subtitle.textColor = VeyraColors.accentPrimary
+
+        header.addSubview(logo)
+        header.addSubview(title)
+        header.addSubview(subtitle)
+        tableView.tableHeaderView = header
     }
 
     public override func viewWillAppear(_ animated: Bool) {

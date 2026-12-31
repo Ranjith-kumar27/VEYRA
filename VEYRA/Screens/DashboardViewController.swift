@@ -9,6 +9,7 @@
 import UIKit
 
 public final class DashboardViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
+    @IBOutlet private weak var logoImageView: UIImageView!
     @IBOutlet private weak var greetingLabel: UILabel!
     @IBOutlet private weak var heroCardView: UIView!
     @IBOutlet private weak var balanceLabel: UILabel!
@@ -29,6 +30,8 @@ public final class DashboardViewController: UIViewController, UITableViewDataSou
     public override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = VeyraColors.backgroundPrimary
+        logoImageView.layer.cornerRadius = 9
+        logoImageView.clipsToBounds = true
         VeyraUIStyle.styleCard(heroCardView, isHero: true)
         VeyraUIStyle.styleCard(chartContainerView)
         VeyraUIStyle.styleCard(insightCardView)

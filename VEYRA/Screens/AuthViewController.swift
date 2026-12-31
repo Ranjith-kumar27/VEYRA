@@ -9,6 +9,7 @@
 import UIKit
 
 public final class AuthViewController: UIViewController {
+    @IBOutlet private weak var logoImageView: UIImageView!
     @IBOutlet private weak var modeSegmentedControl: UISegmentedControl!
     @IBOutlet private weak var fullNameField: UITextField!
     @IBOutlet private weak var emailField: UITextField!
@@ -20,6 +21,8 @@ public final class AuthViewController: UIViewController {
     public override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = VeyraColors.backgroundPrimary
+        logoImageView.layer.cornerRadius = 12
+        logoImageView.clipsToBounds = true
         VeyraUIStyle.styleTextField(fullNameField)
         VeyraUIStyle.styleTextField(emailField)
         VeyraUIStyle.styleTextField(passwordField)
