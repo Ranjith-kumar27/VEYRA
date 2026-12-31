@@ -1,0 +1,15 @@
+//
+//  Production.xcconfig
+//  VEYRA
+//
+//  Created by Ranjithkumar.
+//  Copyright © 2026 Ranjithkumar.
+//
+
+VEYRA_ENV = production
+VEYRA_API_BASE_URL = https:/$()/api.veyra.example.com
+VEYRA_PUBLIC_ANON_KEY = REPLACE_WITH_PROD_PUBLIC_ANON_KEY
+VEYRA_BUNDLE_ID = com.ranjithkumar.veyra
+VEYRA_WIDGET_BUNDLE_ID = com.ranjithkumar.veyra.widgets
+VEYRA_APP_GROUP = group.com.ranjithkumar.veyra.shared
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = RELEASE VEYRA_PROD
