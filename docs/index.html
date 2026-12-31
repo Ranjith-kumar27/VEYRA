@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEYRA iOS — Interactive UI Screens Viewer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #0b101d;
+      --panel: #121a2e;
+      --panel-border: #243252;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #01D175;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .topbar {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .brand-row img { width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--panel-border); object-fit: cover; }
+    .brand-row h1 { margin: 0; font-size: 17px; font-weight: 700; }
+    .brand-row p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .seg {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--accent);
+      color: #0D152A;
+    }
+    .main-grid { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+    .sidebar, .stage {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .sidebar-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 10px; }
+    .nav-list { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    @media (max-width: 860px) { .nav-list { grid-template-columns: repeat(2, 1fr); } }
+    .nav-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--panel-border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      border-color: var(--accent);
+      background: rgba(1, 209, 117, 0.12);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .stage { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .stage-title { font-size: 14px; font-weight: 700; text-align: center; }
+    .stage-sub { font-size: 12px; color: var(--muted); text-align: center; margin-top: 2px; }
+    .gallery-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+    .gallery-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .hidden { display: none !important; }
+
+    /* iPhone Device Frame */
+    .iphone-shell {
+      width: 320px;
+      height: 640px;
+      border-radius: 42px;
+      padding: 10px;
+      background: #0b0f19;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.4), inset 0 0 0 2px #26314a;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .iphone-screen {
+      flex: 1;
+      border-radius: 33px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .dynamic-island {
+      width: 86px;
+      height: 22px;
+      background: #000;
+      border-radius: 999px;
+      margin: 8px auto 4px auto;
+      flex-shrink: 0;
+    }
+    .screen-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 14px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .screen-scroll::-webkit-scrollbar { width: 0; height: 0; }
+    .veyra-dark {
+      --v-bg: #0D152A; --v-card: #141F3B; --v-subtle: #1B294B; --v-border: #25365F;
+      --v-text: #FFFFFF; --v-muted: #A3B3D1; --v-accent: #01D175; --v-accent-soft: #0A2E2A;
+      --v-hero: #141F3B; --v-danger: #FF5C6C; --v-warn: #F5A623; --v-tab: #0E1730;
+    }
+    .veyra-light {
+      --v-bg: #F5F7FA; --v-card: #FFFFFF; --v-subtle: #EDF2F7; --v-border: #E2E8F0;
+      --v-text: #0D152A; --v-muted: #475569; --v-accent: #009954; --v-accent-soft: #E6F7EF;
+      --v-hero: #0D152A; --v-danger: #D93848; --v-warn: #C97A00; --v-tab: #FFFFFF;
+    }
+    .v-screen-bg { background: var(--v-bg); color: var(--v-text); }
+    .v-card { background: var(--v-card); border: 1px solid var(--v-border); border-radius: 14px; }
+    .v-hero { background: var(--v-hero); border: 1px solid #2A3E6D; border-radius: 16px; color: #FFFFFF; }
+    .v-subtle { background: var(--v-subtle); border: 1px solid var(--v-border); border-radius: 10px; }
+    .v-btn-primary {
+      background: #01D175; color: #0D152A; font-weight: 700; border-radius: 12px; border: 0; cursor: pointer;
+    }
+    .v-muted { color: var(--v-muted); }
+    .v-accent { color: var(--v-accent); }
+    .v-accent-bg { background: var(--v-accent-soft); color: var(--v-accent); }
+    .v-divider > * + * { border-top: 1px solid var(--v-border); }
+    .v-tabbar {
+      background: var(--v-tab);
+      border-top: 1px solid var(--v-border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 12px 4px;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .v-tabbar button {
+      border: 0; background: transparent; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .pill { border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+    .prog-track { height: 8px; border-radius: 999px; background: var(--v-subtle); overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; background: #01D175; }
+    .icon-img { border: 1px solid var(--v-border); object-fit: cover; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand-row">
+        <img id="headerLogo" alt="VEYRA Icon" />
+        <div>
+          <h1>VEYRA iOS — Interactive UI & Storyboard Viewer</h1>
+          <p>All 11 Storyboard screens (Main.storyboard & LaunchScreen.storyboard) • #0D152A, #FFFFFF, #01D175</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="seg">
+          <button id="btnModeInteractive" class="active">Interactive Device</button>
+          <button id="btnModeGallery">All 11 Screens Grid</button>
+        </div>
+        <div class="seg">
+          <button id="btnThemeDark" class="active">iOS Dark</button>
+          <button id="btnThemeLight">iOS Light</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="interactiveView" class="main-grid">
+      <div class="sidebar">
+        <div class="sidebar-label">Select Screen</div>
+        <div id="screenNavList" class="nav-list"></div>
+      </div>
+      <div class="stage">
+        <div>
+          <div id="activeScreenTitle" class="stage-title"></div>
+          <div id="activeScreenSubtitle" class="stage-sub"></div>
+        </div>
+        <div id="interactivePhoneMount"></div>
+      </div>
+    </div>
+
+    <div id="galleryView" class="hidden">
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    const LOGO_DATA_URI = "data:image/png;base64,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";
+    document.getElementById("headerLogo").src = LOGO_DATA_URI;
+
+    let currentTheme = "dark";
+    let activeScreenId = "dashboard";
+    let onboardingIdx = 0;
+    let authMode = "signin";
+    let txFilter = "all";
+    let planMode = "budgets";
+    let insightMode = "ai";
+    let timeframe = "Month";
+
+    const SCREENS = [
+      { id: "launch", title: "1. Launch Screen", file: "LaunchScreen.storyboard", desc: "Brand splash on #0D152A with VEYRA icon" },
+      { id: "onboarding", title: "2. Onboarding", file: "OnboardingViewController.swift", desc: "3-slide introduction to VEYRA, Smart Budgets & Private AI" },
+      { id: "auth", title: "3. Authentication", file: "AuthViewController.swift", desc: "Sign In, Create Account & Forgot Password with Keychain" },
+      { id: "profile", title: "4. Profile Setup", file: "ProfileSetupViewController.swift", desc: "Currency, monthly income baseline, savings target & AI consent" },
+      { id: "biometric", title: "5. Face ID Lock", file: "BiometricLockViewController.swift", desc: "LocalAuthentication Face ID / Touch ID security gate" },
+      { id: "dashboard", title: "6. Home Dashboard", file: "DashboardViewController.swift", desc: "Balance hero card, cash flow, budget bar, chart & recent ledger" },
+      { id: "transactions", title: "7. Transactions Ledger", file: "TransactionsViewController.swift", desc: "Search, Income/Expense filter, sort & monthly history" },
+      { id: "editor", title: "8. Add / Edit Transaction", file: "TransactionEditorViewController.swift", desc: "Amount, custom categories, payment method, date & notes" },
+      { id: "plan", title: "9. Smart Budgets & Goals", file: "BudgetsAndGoalsViewController.swift", desc: "Category limits, overspending alerts & savings goal milestones" },
+      { id: "insights", title: "10. AI Insights & Analytics", file: "InsightsAndAnalyticsViewController.swift", desc: "Consent-gated AI guidance, timeframe chart & CSV/PDF export" },
+      { id: "settings", title: "11. Settings & Privacy", file: "SettingsViewController.swift", desc: "Theme, currency, notifications, Face ID, sync & account control" }
+    ];
+
+    function renderTabBar(activeTab) {
+      const tabs = [
+        { id: "dashboard", label: "Home", icon: "⌂" },
+        { id: "transactions", label: "Ledger", icon: "☰" },
+        { id: "plan", label: "Plan", icon: "◔" },
+        { id: "insights", label: "Insights", icon: "✦" },
+        { id: "settings", label: "Settings", icon: "⚙" }
+      ];
+      return `<div class="v-tabbar">${tabs.map(t => `
+        <button onclick="selectScreen('${t.id}')" class="${t.id === activeTab ? 'v-accent' : 'v-muted'}" style="font-weight:${t.id===activeTab?'700':'500'};">
+          <span style="font-size:14px">${t.icon}</span>
+          <span>${t.label}</span>
+        </button>`).join("")}</div>`;
+    }
+
+    function renderScreenContent(id, interactive) {
+      if (id === "launch") {
+        return `
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; background:#0D152A; color:#FFFFFF;">
+            <img src="${LOGO_DATA_URI}" style="width:96px; height:96px; border-radius:22px; margin-bottom:16px; border:1px solid rgba(255,255,255,0.25); object-fit:cover;" />
+            <div style="font-size:24px; font-weight:700; letter-spacing:0.22em;">VEYRA</div>
+            <div style="font-size:12px; margin-top:6px; font-weight:600; color:#01D175;">Your Money. Your Future.</div>
+          </div>`;
+      }
+
+      if (id === "onboarding") {
+        const slides = [
+          { badge: "VEYRA", title: "Your Money.\nYour Future.", sub: "A calm, intelligent command center for cash flow, smart budgets, and savings goals." },
+          { badge: "SMART BUDGETING", title: "Spend With\nPrecision.", sub: "Set monthly category limits, monitor utilization in real time, and catch overspending early." },
+          { badge: "PRIVATE AI INSIGHTS", title: "Guidance Grounded\nin Real Data.", sub: "Spot unusual spending spikes and savings opportunities with Keychain & Face ID security." }
+        ];
+        const s = slides[onboardingIdx];
+        return `
+          <div class="screen-scroll" style="justify-content:space-between;">
+            <div style="display:flex; justify-content:flex-end;">
+              <button onclick="selectScreen('auth')" class="v-accent" style="border:0; background:transparent; font-size:12px; font-weight:600; cursor:pointer;">Skip</button>
+            </div>
+            <div class="v-hero" style="padding:20px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; margin:auto 0;">
+              <img src="${LOGO_DATA_URI}" style="width:64px; height:64px; border-radius:16px; border:1px solid rgba(255,255,255,0.25); object-fit:cover;" />
+              <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#01D175;">${s.badge}</div>
+              <div style="font-size:22px; font-weight:700; line-height:1.2; white-space:pre-line;">${s.title}</div>
+              <div style="font-size:12px; color:rgba(255,255,255,0.78); line-height:1.45;">${s.sub}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:center; gap:6px;">
+                ${[0,1,2].map(i => `<span style="height:6px; border-radius:999px; width:${i===onboardingIdx?'20px':'6px'}; background:${i===onboardingIdx?'#01D175':'rgba(148,163,184,0.4)'};"></span>`).join("")}
+              </div>
+              <button onclick="${interactive ? 'nextSlide()' : "selectScreen('auth')"}" class="v-btn-primary" style="width:100%; padding:12px; font-size:13px;">${onboardingIdx === 2 ? 'Get Started' : 'Continue'}</button>
+            </div>
+          </div>`;
+      }
+
+      if (id === "auth") {
+        const isUp = authMode === "signup";
+        return `
+          <div class="screen-scroll">
+            <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; padding-top:8px;">
+              <img src="${LOGO_DATA_URI}" class="icon-img" style="width:56px; height:56px; border-radius:14px;" />
+              <div style="font-size:18px; font-weight:700; letter-spacing:0.06em;">VEYRA</div>
+              <div class="v-accent" style="font-size:12px; font-weight:600;">Your Money. Your Future.</div>
+            </div>
+            <div class="v-subtle grid-2" style="padding:4px;">
+              <button onclick="setAuthMode('signin')" class="${!isUp?'v-btn-primary':'v-muted'}" style="border:0; background:${!isUp?'#01D175':'transparent'}; padding:6px; font-size:12px; font-weight:600; border-radius:8px; cursor:pointer;">Sign In</button>
+              <button onclick="setAuthMode('signup')" class="${isUp?'v-btn-primary':'v-muted'}" style="border:0; background:${isUp?'#01D175':'transparent'}; padding:6px; font-size:12px; font-weight:600; border-radius:8px; cursor:pointer;">Create Account</button>
+            </div>
+            <div class="v-card" style="padding:14px; display:flex; flex-direction:column; gap:10px; font-size:12px;">
+              ${isUp ? `<div class="v-subtle" style="padding:10px 12px;">Ranjithkumar</div>` : ""}
+              <div class="v-subtle" style="padding:10px 12px;">ranjith@veyra.app</div>
+              <div class="v-subtle" style="padding:10px 12px;">••••••••••••</div>
+              ${!isUp ? `<div class="v-accent" style="text-align:right; font-weight:600;">Forgot Password?</div>` : ""}
+              <button onclick="selectScreen('${isUp ? 'profile' : 'dashboard'}')" class="v-btn-primary" style="width:100%; padding:11px; font-size:12px;">${isUp ? 'Create Account' : 'Sign In'}</button>
+            </div>
+            <div class="v-muted" style="font-size:12px;">Protected in iOS Keychain. Zero credentials logged.</div>
+          </div>`;
+      }
+
+      if (id === "profile") {
+        return `
+          <div class="screen-scroll">
+            <div style="font-size:18px; font-weight:700; padding-top:4px;">Personalize VEYRA</div>
+            <div class="v-card" style="padding:12px; display:flex; flex-direction:column; gap:10px; font-size:12px;">
+              <div><div class="v-muted" style="font-weight:600; margin-bottom:4px;">Display Name</div><div class="v-subtle" style="padding:8px 10px;">Ranjithkumar</div></div>
+              <div><div class="v-muted" style="font-weight:600; margin-bottom:4px;">Currency</div>
+                <div class="grid-4" style="text-align:center; font-weight:700;">
+                  <span class="v-btn-primary" style="padding:6px 0; border-radius:8px;">INR</span>
+                  <span class="v-subtle" style="padding:6px 0;">USD</span>
+                  <span class="v-subtle" style="padding:6px 0;">GBP</span>
+                  <span class="v-subtle" style="padding:6px 0;">EUR</span>
+                </div>
+              </div>
+              <div><div class="v-muted" style="font-weight:600; margin-bottom:4px;">Monthly Income Baseline</div><div class="v-subtle" style="padding:8px 10px;">₹1,20,000</div></div>
+              <div class="row-between"><span style="font-weight:600;">Target Savings Rate</span><span class="v-accent" style="font-weight:700;">20%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:35%;"></div></div>
+            </div>
+            <div class="v-card" style="padding:12px; display:flex; flex-direction:column; gap:8px; font-size:12px;">
+              <div class="row-between"><span>AI Insights Consent</span><span class="pill v-accent-bg">ON</span></div>
+              <div class="row-between"><span>Preload Sample Portfolio</span><span class="pill v-subtle">ON</span></div>
+            </div>
+            <button onclick="selectScreen('dashboard')" class="v-btn-primary" style="width:100%; padding:11px; font-size:12px;">Finish Setup</button>
+          </div>`;
+      }
+
+      if (id === "biometric") {
+        return `
+          <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:20px; text-align:center; background:#0D152A; color:#FFFFFF;">
+            <div></div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+              <img src="${LOGO_DATA_URI}" style="width:84px; height:84px; border-radius:20px; border:1px solid rgba(255,255,255,0.25); object-fit:cover;" />
+              <div style="font-size:20px; font-weight:700;">VEYRA Locked</div>
+              <div style="font-size:12px; color:rgba(255,255,255,0.75);">Authenticate with Face ID or passcode to unlock your financial ledger.</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button onclick="selectScreen('dashboard')" class="v-btn-primary" style="width:100%; padding:12px; font-size:12px;">Unlock with Face ID</button>
+              <button onclick="selectScreen('auth')" style="border:0; background:transparent; color:rgba(255,255,255,0.75); font-size:12px; cursor:pointer;">Sign Out Instead</button>
+            </div>
+          </div>`;
+      }
+
+      if (id === "dashboard") {
+        const bars = [
+          { lbl: "Rent", h: 78, col: "#6366F1" },
+          { lbl: "Groc", h: 52, col: "#10B981" },
+          { lbl: "Trans", h: 36, col: "#3B82F6" },
+          { lbl: "Util", h: 32, col: "#8B5CF6" },
+          { lbl: "Food", h: 24, col: "#F59E0B" }
+        ];
+        return `
+          <div class="screen-scroll">
+            <div class="row-between">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <img src="${LOGO_DATA_URI}" class="icon-img" style="width:36px; height:36px; border-radius:10px;" />
+                <div>
+                  <div style="font-size:12px; font-weight:700;">Welcome back, Ranjithkumar</div>
+                  <div class="v-muted" style="font-size:12px;">December 2026</div>
+                </div>
+              </div>
+              <button onclick="selectScreen('editor')" class="v-btn-primary" style="width:28px; height:28px; border-radius:999px; font-size:15px;">+</button>
+            </div>
+            <div class="v-hero" style="padding:14px; display:flex; flex-direction:column; gap:8px;">
+              <div class="row-between" style="font-size:12px;">
+                <span style="color:rgba(255,255,255,0.75);">Available Balance</span>
+                <span class="pill" style="background:rgba(255,255,255,0.1); color:#01D175;">-4.2% vs last mo</span>
+              </div>
+              <div style="font-size:24px; font-weight:700; font-family:ui-monospace, monospace;">₹94,551.00</div>
+              <div class="grid-3" style="font-size:12px; padding-top:4px;">
+                <div><div style="color:rgba(255,255,255,0.6);">Income</div><div style="font-weight:700; color:#01D175;">₹1,38,500</div></div>
+                <div><div style="color:rgba(255,255,255,0.6);">Expenses</div><div style="font-weight:700; color:#FF5C6C;">₹43,949</div></div>
+                <div style="text-align:right;"><div style="color:rgba(255,255,255,0.6);">Saved</div><div style="font-weight:700;">₹1,45,000</div></div>
+              </div>
+            </div>
+            <div class="grid-3" style="font-size:12px;">
+              <button onclick="selectScreen('editor')" class="v-card" style="padding:8px; font-weight:600; color:var(--v-text); cursor:pointer;">+ Entry</button>
+              <button onclick="selectScreen('plan')" class="v-card" style="padding:8px; font-weight:600; color:var(--v-text); cursor:pointer;">Budgets</button>
+              <button onclick="selectScreen('insights')" class="v-card" style="padding:8px; font-weight:600; color:var(--v-text); cursor:pointer;">Analytics</button>
+            </div>
+            <div class="v-card" style="padding:10px; display:flex; flex-direction:column; gap:6px; font-size:12px;">
+              <div class="row-between"><span style="font-weight:600;">Budget Utilization</span><span class="v-accent" style="font-weight:700;">68% used</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:68%;"></div></div>
+            </div>
+            <div class="v-card" style="padding:10px;">
+              <div style="font-size:12px; font-weight:600; margin-bottom:6px;">Spending Overview</div>
+              <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:8px; height:64px;">
+                ${bars.map(b => `<div style="flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:3px;"><div style="width:100%; height:${b.h}%; background:${b.col}; border-radius:4px 4px 0 0;"></div><span class="v-muted" style="font-size:11px;">${b.lbl}</span></div>`).join("")}
+              </div>
+            </div>
+            <div class="v-accent-bg" style="padding:10px; border-radius:12px; border:1px solid rgba(1,209,117,0.3); font-size:12px;">
+              <strong>✦ AI Insight:</strong> Strong savings momentum — 68% retained this month.
+            </div>
+          </div>
+          ${renderTabBar('dashboard')}`;
+      }
+
+      if (id === "transactions") {
+        const rows = [
+          { title: "Cloud & Media Plans", cat: "Subscriptions • Card", amt: "-₹1,499", inc: false },
+          { title: "Artisan Coffee & Lunch", cat: "Dining & Coffee • Card", amt: "-₹1,850", inc: false },
+          { title: "Fresh Market Groceries", cat: "Groceries • UPI", amt: "-₹6,450", inc: false },
+          { title: "Advisory Consulting", cat: "Freelance • Bank", amt: "+₹18,500", inc: true },
+          { title: "Apartment Rent", cat: "Housing & Rent • Bank", amt: "-₹28,000", inc: false },
+          { title: "Monthly Salary", cat: "Salary • Bank", amt: "+₹1,20,000", inc: true }
+        ].filter(r => txFilter === "all" || (txFilter === "income" && r.inc) || (txFilter === "expense" && !r.inc));
+
+        return `
+          <div class="screen-scroll">
+            <div class="row-between">
+              <div style="font-size:16px; font-weight:700;">Ledger</div>
+              <button onclick="selectScreen('editor')" class="v-accent" style="border:0; background:transparent; font-size:12px; font-weight:700; cursor:pointer;">+ Add</button>
+            </div>
+            <div class="v-subtle v-muted" style="padding:7px 10px; font-size:12px;">🔍 Search merchant, category, notes</div>
+            <div class="v-subtle grid-3" style="padding:4px;">
+              <button onclick="setTxFilter('all')" style="border:0; border-radius:8px; padding:5px; font-size:12px; font-weight:600; cursor:pointer; background:${txFilter==='all'?'#01D175':'transparent'}; color:${txFilter==='all'?'#0D152A':'var(--v-muted)'};">All</button>
+              <button onclick="setTxFilter('income')" style="border:0; border-radius:8px; padding:5px; font-size:12px; font-weight:600; cursor:pointer; background:${txFilter==='income'?'#01D175':'transparent'}; color:${txFilter==='income'?'#0D152A':'var(--v-muted)'};">Income</button>
+              <button onclick="setTxFilter('expense')" style="border:0; border-radius:8px; padding:5px; font-size:12px; font-weight:600; cursor:pointer; background:${txFilter==='expense'?'#01D175':'transparent'}; color:${txFilter==='expense'?'#0D152A':'var(--v-muted)'};">Expense</button>
+            </div>
+            <div class="v-muted" style="font-size:11px; font-weight:700; padding-top:2px;">DECEMBER 2026</div>
+            <div class="v-card v-divider">
+              ${rows.map(r => `
+                <div class="row-between" style="padding:10px; font-size:12px;">
+                  <div style="min-width:0;">
+                    <div style="font-weight:600;">${r.title}</div>
+                    <div class="v-muted">${r.cat}</div>
+                  </div>
+                  <div class="${r.inc ? 'v-accent' : ''}" style="font-family:ui-monospace, monospace; font-weight:700;">${r.amt}</div>
+                </div>`).join("")}
+            </div>
+          </div>
+          ${renderTabBar('transactions')}`;
+      }
+
+      if (id === "editor") {
+        return `
+          <div class="screen-scroll">
+            <div class="row-between">
+              <button onclick="selectScreen('transactions')" class="v-muted" style="border:0; background:transparent; font-size:12px; cursor:pointer;">Cancel</button>
+              <div style="font-size:14px; font-weight:700;">Add Transaction</div>
+              <span style="width:40px;"></span>
+            </div>
+            <div class="v-subtle grid-2" style="padding:4px; font-size:12px; font-weight:600; text-align:center;">
+              <span class="v-muted" style="padding:6px;">Income</span>
+              <span class="v-btn-primary" style="padding:6px; border-radius:8px;">Expense</span>
+            </div>
+            <div class="v-card" style="padding:12px; display:flex; flex-direction:column; gap:10px; font-size:12px;">
+              <div class="v-subtle" style="padding:9px 11px;">Fresh Market Groceries</div>
+              <div class="v-subtle" style="padding:9px 11px; font-family:ui-monospace, monospace; font-weight:700;">₹6,450.00</div>
+              <div class="grid-3">
+                <div class="v-subtle" style="grid-column:span 2; padding:9px 11px; font-weight:600;">Category: Groceries</div>
+                <div class="v-subtle v-accent" style="padding:9px 6px; text-align:center; font-weight:700;">+ Custom</div>
+              </div>
+              <div class="v-subtle" style="padding:9px 11px;">Payment Method: UPI</div>
+              <div class="v-subtle" style="padding:9px 11px;">Date: Dec 31, 2026 • 10:15 AM</div>
+              <div class="v-subtle v-muted" style="padding:9px 11px;">Notes: Weekly organic produce</div>
+            </div>
+            <button onclick="selectScreen('transactions')" class="v-btn-primary" style="width:100%; padding:12px; font-size:12px;">Save Transaction</button>
+          </div>`;
+      }
+
+      if (id === "plan") {
+        const isGoals = planMode === "goals";
+        return `
+          <div class="screen-scroll">
+            <div class="row-between">
+              <div style="font-size:16px; font-weight:700;">Plan</div>
+              <span class="v-accent" style="font-size:12px; font-weight:700;">+ New</span>
+            </div>
+            <div class="v-subtle grid-2" style="padding:4px;">
+              <button onclick="setPlanMode('budgets')" style="border:0; border-radius:8px; padding:6px; font-size:12px; font-weight:600; cursor:pointer; background:${!isGoals?'#01D175':'transparent'}; color:${!isGoals?'#0D152A':'var(--v-muted)'};">Smart Budgets</button>
+              <button onclick="setPlanMode('goals')" style="border:0; border-radius:8px; padding:6px; font-size:12px; font-weight:600; cursor:pointer; background:${isGoals?'#01D175':'transparent'}; color:${isGoals?'#0D152A':'var(--v-muted)'};">Savings Goals</button>
+            </div>
+            <div class="v-hero" style="padding:14px;">
+              <div style="font-size:14px; font-weight:700;">${isGoals ? 'Total Savings Goals' : 'December 2026 Budgets'}</div>
+              <div style="font-size:12px; color:#01D175; margin-top:4px;">${isGoals ? '₹1,45,000 across 2 active goals' : 'Spent ₹43,949 of ₹65,000 • 0 overspent'}</div>
+            </div>
+            ${!isGoals ? `
+              <div class="v-card" style="padding:12px; display:flex; flex-direction:column; gap:8px; font-size:12px;">
+                <div class="row-between" style="font-weight:700;"><span>Overall Monthly Budget</span><span class="v-accent">68%</span></div>
+                <div class="prog-track"><div class="prog-fill" style="width:68%;"></div></div>
+                <div class="row-between v-muted"><span>Spent ₹43,949</span><span>Left ₹21,051</span></div>
+              </div>
+              <div class="v-card" style="padding:12px; display:flex; flex-direction:column; gap:8px; font-size:12px;">
+                <div class="row-between" style="font-weight:700;"><span>Dining & Coffee</span><span style="color:var(--v-warn)">82%</span></div>
+                <div class="prog-track"><div class="prog-fill" style="width:82%; background:#F5A623;"></div></div>
+                <div class="row-between v-muted"><span>Spent ₹3,690</span><span>Left ₹810</span></div>
+              </div>` : `
+              <div class="v-card" style="padding:12px; display:flex; flex-direction:column; gap:8px; font-size:12px;">
+                <div class="row-between" style="font-weight:700;"><span>🛡 Emergency Reserve</span><span class="v-accent">48%</span></div>
+                <div class="prog-track"><div class="prog-fill" style="width:48%;"></div></div>
+                <div class="row-between v-muted"><span>₹1,45,000 of ₹3,00,000</span><span>Aug 2027</span></div>
+              </div>
+              <div class="v-card" style="padding:12px; display:flex; flex-direction:column; gap:8px; font-size:12px;">
+                <div class="row-between" style="font-weight:700;"><span>✈ Kyoto Travel Fund</span><span class="v-accent">60%</span></div>
+                <div class="prog-track"><div class="prog-fill" style="width:60%;"></div></div>
+                <div class="row-between v-muted"><span>₹90,000 of ₹1,50,000</span><span>Nov 2027</span></div>
+              </div>`}
+          </div>
+          ${renderTabBar('plan')}`;
+      }
+
+      if (id === "insights") {
+        const isAn = insightMode === "analytics";
+        return `
+          <div class="screen-scroll">
+            <div style="font-size:16px; font-weight:700;">Insights</div>
+            <div class="v-subtle grid-2" style="padding:4px;">
+              <button onclick="setInsightMode('ai')" style="border:0; border-radius:8px; padding:6px; font-size:12px; font-weight:600; cursor:pointer; background:${!isAn?'#01D175':'transparent'}; color:${!isAn?'#0D152A':'var(--v-muted)'};">AI Insights</button>
+              <button onclick="setInsightMode('analytics')" style="border:0; border-radius:8px; padding:6px; font-size:12px; font-weight:600; cursor:pointer; background:${isAn?'#01D175':'transparent'}; color:${isAn?'#0D152A':'var(--v-muted)'};">Analytics</button>
+            </div>
+            ${isAn ? `
+              <div class="v-subtle grid-3" style="padding:4px;">
+                ${['Week','Month','Year'].map(tf => `<button onclick="setTimeframe('${tf}')" style="border:0; border-radius:8px; padding:5px; font-size:12px; font-weight:600; cursor:pointer; background:${timeframe===tf?'#01D175':'transparent'}; color:${timeframe===tf?'#0D152A':'var(--v-muted)'};">${tf}</button>`).join("")}
+              </div>` : ""}
+            <div class="v-hero" style="padding:12px; font-size:12px; line-height:1.45;">
+              ${isAn
+                ? `Income: ₹1,38,500 • Expenses: ₹43,949 • Net Savings Rate: <strong style="color:#01D175;">68.3%</strong>`
+                : `<div style="color:#01D175; font-weight:700; margin-bottom:4px;">✦ Monthly AI Summary</div>In December 2026, you earned ₹1,38,500 and spent ₹43,949, retaining 68.3% of income.`}
+            </div>
+            ${isAn ? `
+              <div class="v-card" style="padding:10px;">
+                <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:8px; height:64px;">
+                  ${[38, 62, 48, 76, 54].map((h, i) => `<div style="flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:3px;"><div style="width:100%; height:${h}%; background:#01D175; border-radius:4px 4px 0 0;"></div><span class="v-muted" style="font-size:11px;">W${i+1}</span></div>`).join("")}
+                </div>
+              </div>` : `
+              <div class="v-card" style="padding:12px; font-size:12px;">
+                <div class="v-accent" style="font-weight:700; margin-bottom:4px;">Strong Savings Momentum</div>
+                <div class="v-muted">Consider directing ₹20,000 surplus toward Emergency Reserve.</div>
+              </div>
+              <div class="v-card" style="padding:12px; font-size:12px;">
+                <div style="font-weight:700; color:var(--v-warn); margin-bottom:4px;">Approaching Dining Limit</div>
+                <div class="v-muted">82% used with ₹810 left through month-end.</div>
+              </div>`}
+            <div class="grid-2" style="font-size:12px; text-align:center;">
+              <div class="v-subtle" style="padding:9px; font-weight:600;">Export CSV</div>
+              <div class="v-btn-primary" style="padding:9px;">Export PDF</div>
+            </div>
+          </div>
+          ${renderTabBar('insights')}`;
+      }
+
+      if (id === "settings") {
+        const items = [
+          ["Display Name", "Ranjithkumar"],
+          ["Currency", "INR (₹)"],
+          ["Appearance", currentTheme === "dark" ? "Dark" : "Light"],
+          ["Budget & Goal Alerts", "On"],
+          ["AI Insights Consent", "Enabled"],
+          ["Face ID App Lock", "Enabled"],
+          ["Sync Pending Changes", "Offline Mode"],
+          ["Export Full Ledger", "CSV"]
+        ];
+        return `
+          <div class="screen-scroll">
+            <div style="font-size:16px; font-weight:700;">Settings</div>
+            <div class="v-card" style="padding:12px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px;">
+              <img src="${LOGO_DATA_URI}" class="icon-img" style="width:48px; height:48px; border-radius:12px;" />
+              <div style="font-size:14px; font-weight:700; letter-spacing:0.06em;">VEYRA</div>
+              <div class="v-accent" style="font-size:12px; font-weight:600;">Your Money. Your Future.</div>
+            </div>
+            <div class="v-card v-divider" style="font-size:12px;">
+              ${items.map(([k, v]) => `
+                <div class="row-between" style="padding:10px 12px;">
+                  <span style="font-weight:500;">${k}</span>
+                  <span class="v-muted" style="font-weight:600;">${v}</span>
+                </div>`).join("")}
+            </div>
+            <div class="v-card v-divider" style="font-size:12px;">
+              <button onclick="selectScreen('auth')" style="width:100%; border:0; background:transparent; color:var(--v-text); text-align:left; padding:10px 12px; font-weight:600; cursor:pointer;">Sign Out</button>
+              <div style="padding:10px 12px; font-weight:600; color:var(--v-danger);">Delete Account & Local Data</div>
+            </div>
+          </div>
+          ${renderTabBar('settings')}`;
+      }
+      return "";
+    }
+
+    function buildPhoneFrame(screenId, interactive) {
+      const themeClass = currentTheme === "dark" ? "veyra-dark" : "veyra-light";
+      return `
+        <div class="iphone-shell">
+          <div class="iphone-screen v-screen-bg ${themeClass}">
+            <div class="dynamic-island"></div>
+            ${renderScreenContent(screenId, interactive)}
+          </div>
+        </div>`;
+    }
+
+    function renderAll() {
+      const navList = document.getElementById("screenNavList");
+      navList.innerHTML = SCREENS.map(s => `
+        <button onclick="selectScreen('${s.id}')" class="nav-btn ${s.id === activeScreenId ? 'active' : ''}">${s.title}</button>
+      `).join("");
+
+      const activeMeta = SCREENS.find(s => s.id === activeScreenId);
+      document.getElementById("activeScreenTitle").textContent = `${activeMeta.title} (${activeMeta.file})`;
+      document.getElementById("activeScreenSubtitle").textContent = activeMeta.desc;
+      document.getElementById("interactivePhoneMount").innerHTML = buildPhoneFrame(activeScreenId, true);
+
+      document.getElementById("galleryGrid").innerHTML = SCREENS.map(s => `
+        <div class="gallery-item">
+          <div style="text-align:center;">
+            <div style="font-size:12px; font-weight:700;">${s.title}</div>
+            <div style="font-size:12px; color:var(--muted);">${s.file}</div>
+          </div>
+          ${buildPhoneFrame(s.id, false)}
+        </div>`).join("");
+    }
+
+    window.selectScreen = (id) => { activeScreenId = id; renderAll(); };
+    window.nextSlide = () => { onboardingIdx = (onboardingIdx + 1) % 3; renderAll(); };
+    window.setAuthMode = (m) => { authMode = m; renderAll(); };
+    window.setTxFilter = (f) => { txFilter = f; renderAll(); };
+    window.setPlanMode = (m) => { planMode = m; renderAll(); };
+    window.setInsightMode = (m) => { insightMode = m; renderAll(); };
+    window.setTimeframe = (t) => { timeframe = t; renderAll(); };
+
+    document.getElementById("btnModeInteractive").onclick = () => {
+      document.getElementById("interactiveView").classList.remove("hidden");
+      document.getElementById("galleryView").classList.add("hidden");
+      document.getElementById("btnModeInteractive").classList.add("active");
+      document.getElementById("btnModeGallery").classList.remove("active");
+    };
+    document.getElementById("btnModeGallery").onclick = () => {
+      document.getElementById("interactiveView").classList.add("hidden");
+      document.getElementById("galleryView").classList.remove("hidden");
+      document.getElementById("btnModeGallery").classList.add("active");
+      document.getElementById("btnModeInteractive").classList.remove("active");
+    };
+    document.getElementById("btnThemeDark").onclick = () => {
+      currentTheme = "dark";
+      document.getElementById("btnThemeDark").classList.add("active");
+      document.getElementById("btnThemeLight").classList.remove("active");
+      renderAll();
+    };
+    document.getElementById("btnThemeLight").onclick = () => {
+      currentTheme = "light";
+      document.getElementById("btnThemeLight").classList.add("active");
+      document.getElementById("btnThemeDark").classList.remove("active");
+      renderAll();
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
